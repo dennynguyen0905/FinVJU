@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="770" viewBox="0 0 1200 770" font-family="Segoe UI, Open Sans, Arial, sans-serif"><defs><marker id="m1B2A57" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1B2A57"/></marker><marker id="mF79A2E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#F79A2E"/></marker><marker id="mC8322B" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C8322B"/></marker></defs><rect width="100%" height="100%" fill="white"/>
+<text x="600.0" y="45.1" font-size="26" fill="#1A1A1A" font-weight="700" font-style="normal" text-anchor="middle">Dữ liệu đi từ FiQA tới model</text>
+<rect x="290" y="70" width="620" height="50" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="600.0" y="101.0" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">FiQA 2018: 6.640 câu hỏi, 57.600 đoạn trả lời</text>
+<path d="M600,120 L600,148" fill="none" stroke="#1B2A57" stroke-width="2.2"/>
+<path d="M215,148 L985,148" fill="none" stroke="#1B2A57" stroke-width="2.2"/>
+<path d="M215,148 L215,178" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="105" y="180" width="220" height="46" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="215.0" y="208.9" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">Train: 5.676 câu</text>
+<rect x="45" y="250" width="340" height="275" rx="6" fill="#EFEFEF" stroke="#B8B8B8" stroke-width="1.5"/>
+<text x="59" y="275.2" font-size="15" fill="#1A1A1A" font-weight="600" font-style="normal" text-anchor="start">Để học</text>
+<path d="M215,226 L215,290" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="65" y="292" width="300" height="70" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="215" y="322.2" font-size="16" fill="white" font-weight="600" font-style="normal" text-anchor="middle">Mỗi đáp án đúng ghép với</text>
+<text x="215" y="343.0" font-size="16" fill="white" font-weight="600" font-style="normal" text-anchor="middle">4 đoạn sai trong 50 ứng viên</text>
+<path d="M215,362 L215,398" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="65" y="400" width="300" height="50" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="215.0" y="430.9" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">73.015 cặp mỗi epoch</text>
+<text x="215" y="491.9" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="middle">Nhãn 1 nếu đoạn đúng, 0 nếu sai</text>
+<path d="M600,148 L600,178" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="490" y="180" width="220" height="46" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="600.0" y="208.9" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">Valid: 631 câu</text>
+<rect x="430" y="250" width="340" height="275" rx="6" fill="#EFEFEF" stroke="#B8B8B8" stroke-width="1.5"/>
+<text x="444" y="275.2" font-size="15" fill="#1A1A1A" font-weight="600" font-style="normal" text-anchor="start">Để chọn model</text>
+<path d="M600,226 L600,290" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="450" y="292" width="300" height="70" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="600" y="322.2" font-size="16" fill="white" font-weight="600" font-style="normal" text-anchor="middle">Mỗi câu ghép với</text>
+<text x="600" y="343.0" font-size="16" fill="white" font-weight="600" font-style="normal" text-anchor="middle">đủ 50 ứng viên BM25</text>
+<path d="M600,362 L600,398" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="450" y="400" width="300" height="50" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="600.0" y="430.9" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">31.550 cặp</text>
+<text x="600" y="491.9" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="middle">64,8% câu có đáp án trong 50 ứng viên</text>
+<path d="M985,148 L985,178" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="875" y="180" width="220" height="46" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="985.0" y="208.9" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">Test: 333 câu</text>
+<rect x="815" y="250" width="340" height="275" rx="6" fill="#EFEFEF" stroke="#B8B8B8" stroke-width="1.5"/>
+<text x="829" y="275.2" font-size="15" fill="#1A1A1A" font-weight="600" font-style="normal" text-anchor="start">Để báo cáo</text>
+<path d="M985,226 L985,290" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="835" y="292" width="300" height="70" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="985" y="322.2" font-size="16" fill="white" font-weight="600" font-style="normal" text-anchor="middle">Mỗi câu ghép với</text>
+<text x="985" y="343.0" font-size="16" fill="white" font-weight="600" font-style="normal" text-anchor="middle">đủ 50 ứng viên BM25</text>
+<path d="M985,362 L985,398" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="835" y="400" width="300" height="50" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="985.0" y="430.9" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">16.650 cặp</text>
+<text x="985" y="491.9" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="middle">61,3% câu có đáp án trong 50 ứng viên</text>
+<path d="M600,525 L600,556" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<path d="M215,525 L215,645 L508,645" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<path d="M985,525 L985,645 L692,645" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<circle cx="600" cy="645" r="87" fill="#F79A2E" stroke="#D97F14" stroke-width="2"/>
+<text x="600" y="631.3" font-size="18" fill="#1A1A1A" font-weight="700" font-style="normal" text-anchor="middle">FinBERT</text>
+<text x="600" y="652.8" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="middle">chấm mức liên quan</text>
+<text x="600" y="671.0" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="middle">của từng cặp</text>
+<text x="360" y="632.9" font-size="14" fill="#1A1A1A" font-weight="600" font-style="normal" text-anchor="middle">học từ cặp đúng và sai</text>
+<text x="840" y="632.9" font-size="14" fill="#1A1A1A" font-weight="600" font-style="normal" text-anchor="middle">chấm một lần, ở cuối</text>
+<path d="M541,709 L20,709 L20,327 L62,327" fill="none" stroke="#F79A2E" stroke-width="2.2" stroke-dasharray="8 6" marker-end="url(#mF79A2E)"/>
+<text x="275" y="734.9" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="middle">Sang epoch mới: bốc lại bộ đoạn sai khác</text>
+</svg>

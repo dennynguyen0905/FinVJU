@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="810" viewBox="0 0 1200 810" font-family="Segoe UI, Open Sans, Arial, sans-serif"><defs><marker id="m1B2A57" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1B2A57"/></marker><marker id="mF79A2E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#F79A2E"/></marker><marker id="mC8322B" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C8322B"/></marker></defs><rect width="100%" height="100%" fill="white"/>
+<text x="600.0" y="45.1" font-size="26" fill="#1A1A1A" font-weight="700" font-style="normal" text-anchor="middle">Một lần huấn luyện diễn ra như thế nào</text>
+<rect x="60" y="70" width="1080" height="46" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="600.0" y="99.0" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">73.015 cặp (câu hỏi, đoạn trả lời) cho mỗi epoch</text>
+<path d="M310,116 L310,156" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="200" y="158" width="220" height="44" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="310.0" y="185.9" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">1 batch = 16 cặp</text>
+<rect x="70" y="230" width="480" height="375" rx="6" fill="#EFEFEF" stroke="#B8B8B8" stroke-width="1.5"/>
+<text x="84" y="255.2" font-size="15" fill="#1A1A1A" font-weight="600" font-style="normal" text-anchor="start">Mỗi batch</text>
+<path d="M310,202 L310,263" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="110" y="265" width="400" height="60" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="310.0" y="289.9" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">Tokenizer</text>
+<text x="310.0" y="311.9" font-size="14" fill="white" font-weight="400" font-style="normal" text-anchor="middle">[CLS] câu hỏi [SEP] đoạn [SEP], tối đa 256 token</text>
+<path d="M310,325 L310,350" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="110" y="352" width="400" height="94" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="215" y="393.9" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">FinBERT</text>
+<text x="215" y="416.0" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">12 lớp</text>
+<line x1="366" y1="385" x2="400" y2="377" stroke="white" stroke-width="1.4"/>
+<line x1="366" y1="385" x2="400" y2="399" stroke="white" stroke-width="1.4"/>
+<line x1="366" y1="385" x2="400" y2="421" stroke="white" stroke-width="1.4"/>
+<line x1="366" y1="413" x2="400" y2="377" stroke="white" stroke-width="1.4"/>
+<line x1="366" y1="413" x2="400" y2="399" stroke="white" stroke-width="1.4"/>
+<line x1="366" y1="413" x2="400" y2="421" stroke="white" stroke-width="1.4"/>
+<line x1="400" y1="377" x2="434" y2="385" stroke="white" stroke-width="1.4"/>
+<line x1="400" y1="377" x2="434" y2="413" stroke="white" stroke-width="1.4"/>
+<line x1="400" y1="399" x2="434" y2="385" stroke="white" stroke-width="1.4"/>
+<line x1="400" y1="399" x2="434" y2="413" stroke="white" stroke-width="1.4"/>
+<line x1="400" y1="421" x2="434" y2="385" stroke="white" stroke-width="1.4"/>
+<line x1="400" y1="421" x2="434" y2="413" stroke="white" stroke-width="1.4"/>
+<circle cx="366" cy="385" r="5" fill="#1F6FB5" stroke="white" stroke-width="2"/>
+<circle cx="366" cy="413" r="5" fill="#1F6FB5" stroke="white" stroke-width="2"/>
+<circle cx="400" cy="377" r="5" fill="#1F6FB5" stroke="white" stroke-width="2"/>
+<circle cx="400" cy="399" r="5" fill="#1F6FB5" stroke="white" stroke-width="2"/>
+<circle cx="400" cy="421" r="5" fill="#1F6FB5" stroke="white" stroke-width="2"/>
+<circle cx="434" cy="385" r="5" fill="#1F6FB5" stroke="white" stroke-width="2"/>
+<circle cx="434" cy="413" r="5" fill="#1F6FB5" stroke="white" stroke-width="2"/>
+<path d="M310,446 L310,470" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="110" y="472" width="400" height="44" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="310.0" y="499.9" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">1 điểm liên quan cho mỗi cặp</text>
+<path d="M310,516 L310,540" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="110" y="542" width="400" height="46" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="310.0" y="571.0" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">So với nhãn 0/1 (BCE loss)</text>
+<path d="M310,588 L310,623" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<circle cx="310" cy="707" r="82" fill="#F79A2E" stroke="#D97F14" stroke-width="2"/>
+<text x="310" y="691.6" font-size="18" fill="#1A1A1A" font-weight="700" font-style="normal" text-anchor="middle">Cập nhật</text>
+<text x="310" y="715.0" font-size="18" fill="#1A1A1A" font-weight="700" font-style="normal" text-anchor="middle">trọng số</text>
+<text x="310" y="735.9" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="middle">AdamW, lr 2e-5</text>
+<path d="M228,707 L30,707 L30,399 L107,399" fill="none" stroke="#F79A2E" stroke-width="2.2" stroke-dasharray="8 6" marker-end="url(#mF79A2E)"/>
+<text x="126" y="732.9" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="middle">Lặp lại 4.564 batch</text>
+<rect x="700" y="230" width="440" height="375" rx="6" fill="#EFEFEF" stroke="#B8B8B8" stroke-width="1.5"/>
+<text x="714" y="255.2" font-size="15" fill="#1A1A1A" font-weight="600" font-style="normal" text-anchor="start">Sau mỗi epoch</text>
+<path d="M392,707 L640,707 L640,295 L757,295" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<text x="516" y="694.9" font-size="14" fill="#1A1A1A" font-weight="600" font-style="normal" text-anchor="middle">học hết 1 epoch</text>
+<rect x="760" y="265" width="320" height="60" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="920.0" y="289.9" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">Chấm 631 câu valid</text>
+<text x="920.0" y="311.9" font-size="14" fill="white" font-weight="400" font-style="normal" text-anchor="middle">xếp hạng 50 ứng viên của từng câu</text>
+<path d="M920,325 L920,357" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="760" y="359" width="320" height="44" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="920.0" y="386.9" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">nDCG@10, MRR@10, P@1</text>
+<path d="M920,403 L920,435" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="760" y="437" width="320" height="60" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="920.0" y="461.9" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">nDCG@10 có cao hơn</text>
+<text x="920.0" y="483.9" font-size="14" fill="white" font-weight="400" font-style="normal" text-anchor="middle">mọi epoch trước đó không?</text>
+<path d="M920,497 L920,540" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<text x="938" y="521.9" font-size="14" fill="#1A1A1A" font-weight="600" font-style="normal" text-anchor="start">có</text>
+<rect x="760" y="542" width="320" height="46" rx="4" fill="#4F8F35" stroke="none" stroke-width="1.5"/>
+<text x="920.0" y="571.0" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">Ghi đè vào checkpoint/</text>
+<path d="M1080,467 L1172,467 L1172,93 L1143,93" fill="none" stroke="#F79A2E" stroke-width="2.2" stroke-dasharray="8 6" marker-end="url(#mF79A2E)"/>
+<text x="1160" y="170.8" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="end">Có hay không cũng học epoch tiếp theo,</text>
+<text x="1160" y="189.0" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="end">cho đến hết 3 epoch</text>
+</svg>

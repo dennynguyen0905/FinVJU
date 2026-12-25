@@ -1,0 +1,13 @@
+# Cài bằng MỘT lệnh:  pip install -r requirements.txt
+# Python 3.11, GPU NVIDIA (CUDA 12.8, không cần cài CUDA Toolkit riêng, chỉ cần driver NVIDIA)
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+# "+cu128" buộc pip lấy bản GPU; nếu bỏ đi, trên Windows pip sẽ cài bản CPU
+torch==2.11.0+cu128
+transformers==5.27.0
+numpy==2.4.6
+pandas==3.1.2
+scikit-learn==1.9.1
+matplotlib==3.11.2
+tqdm==4.70.1
+rank-bm25==0.2.2

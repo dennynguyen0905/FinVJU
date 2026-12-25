@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+# Dữ liệu tải lại bằng: python src/download_data.py
+data/
+# Trọng số quá nặng cho git; file .json và INDEX.md của mỗi run vẫn được commit
+runs/*/checkpoint/
+results/*_limit*.json
+install_*.log
+install_done.flag

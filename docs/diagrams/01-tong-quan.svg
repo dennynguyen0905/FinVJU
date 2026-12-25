@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="440" viewBox="0 0 1240 440" font-family="Segoe UI, Open Sans, Arial, sans-serif"><defs><marker id="m1B2A57" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1B2A57"/></marker><marker id="mF79A2E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#F79A2E"/></marker><marker id="mC8322B" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C8322B"/></marker></defs><rect width="100%" height="100%" fill="white"/>
+<text x="620.0" y="45.1" font-size="26" fill="#1A1A1A" font-weight="700" font-style="normal" text-anchor="middle">Một câu hỏi đi qua hệ thống như thế nào</text>
+<g transform="translate(105,170)"><path d="M-34,-28 h68 v46 h-38 l-16,16 v-16 h-14 z" fill="none" stroke="#C8322B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><text y="6" font-size="32" font-weight="700" fill="#C8322B" text-anchor="middle">?</text></g>
+<text x="105" y="241.9" font-size="17" fill="#1A1A1A" font-weight="700" font-style="normal" text-anchor="middle">Câu hỏi</text>
+<g transform="translate(355,170)"><circle cx="-6" cy="-6" r="24" fill="none" stroke="#5B4A9E" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M12,12 L32,32 M-17,-10 h22 M-17,0 h14" fill="none" stroke="#5B4A9E" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="355" y="241.9" font-size="17" fill="#1A1A1A" font-weight="700" font-style="normal" text-anchor="middle">BM25</text>
+<text x="355" y="263.9" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="middle">tìm theo từ khóa</text>
+<g transform="translate(355,368)"><ellipse cy="-24" rx="30" ry="10" fill="none" stroke="#4F8F35" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M-30,-24 v46 a30,10 0 0 0 60,0 v-46 M-30,-1 a30,10 0 0 0 60,0" fill="none" stroke="#4F8F35" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="405" y="363.8" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="start">57.600 đoạn trả lời</text>
+<text x="405" y="382.0" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="start">(kết quả BM25 đã tính sẵn)</text>
+<path d="M355,326 L355,276" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="545" y="78" width="220" height="196" rx="8" fill="#F4F1FB" stroke="#5B4A9E" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="655" y="108.3" font-size="18" fill="#1A1A1A" font-weight="700" font-style="normal" text-anchor="middle">FinBERT</text>
+<text x="655" y="129.9" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="middle">đọc và chấm từng cặp</text>
+<rect x="565" y="143" width="180" height="32" rx="4" fill="#DDD5F2" stroke="#5B4A9E" stroke-width="1.5"/>
+<text x="655" y="163.9" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="middle">câu hỏi + đoạn 1</text>
+<rect x="565" y="185" width="180" height="32" rx="4" fill="#DDD5F2" stroke="#5B4A9E" stroke-width="1.5"/>
+<text x="655" y="205.9" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="middle">câu hỏi + đoạn 2</text>
+<rect x="565" y="227" width="180" height="32" rx="4" fill="#DDD5F2" stroke="#5B4A9E" stroke-width="1.5"/>
+<text x="655" y="247.9" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="middle">… câu hỏi + đoạn 50</text>
+<g transform="translate(905,170)"><path d="M-32,-24 h64 M-32,-8 h48 M-32,8 h32 M-32,24 h16" fill="none" stroke="#F79A2E" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" style="stroke-width:8"/></g>
+<text x="905" y="241.9" font-size="17" fill="#1A1A1A" font-weight="700" font-style="normal" text-anchor="middle">Sắp xếp</text>
+<text x="905" y="263.9" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="middle">điểm cao lên đầu</text>
+<g transform="translate(1140,170)"><path d="M-26,-34 h36 l16,16 v52 h-52 z M10,-34 v16 h16 M-14,-6 h28 M-14,6 h28 M-14,18 h18" fill="none" stroke="#4F8F35" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="1140" y="241.9" font-size="17" fill="#1A1A1A" font-weight="700" font-style="normal" text-anchor="middle">Top 10</text>
+<text x="1140" y="263.9" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="middle">đoạn trả lời</text>
+<path d="M160,170 L305,170" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<text x="228.5" y="156.9" font-size="14" fill="#1A1A1A" font-weight="600" font-style="normal" text-anchor="middle">nhập</text>
+<path d="M405,170 L538,170" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<text x="467.5" y="156.9" font-size="14" fill="#1A1A1A" font-weight="600" font-style="normal" text-anchor="middle">50 ứng viên</text>
+<path d="M772,170 L855,170" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<text x="809.5" y="156.9" font-size="14" fill="#1A1A1A" font-weight="600" font-style="normal" text-anchor="middle">50 điểm</text>
+<path d="M955,170 L1090,170" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<text x="1018.5" y="156.9" font-size="14" fill="#1A1A1A" font-weight="600" font-style="normal" text-anchor="middle">giữ 10 đoạn</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="580" viewBox="0 0 1200 580" font-family="Segoe UI, Open Sans, Arial, sans-serif"><defs><marker id="m1B2A57" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1B2A57"/></marker><marker id="mF79A2E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#F79A2E"/></marker><marker id="mC8322B" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C8322B"/></marker></defs><rect width="100%" height="100%" fill="white"/>
+<text x="600.0" y="45.1" font-size="26" fill="#1A1A1A" font-weight="700" font-style="normal" text-anchor="middle">Mỗi lần train để lại những gì</text>
+<rect x="50" y="235" width="190" height="66" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="145.0" y="262.9" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">train.py</text>
+<text x="145.0" y="284.9" font-size="14" fill="white" font-weight="400" font-style="normal" text-anchor="middle">tạo thư mục mới</text>
+<rect x="360" y="75" width="490" height="405" rx="6" fill="#EFEFEF" stroke="#B8B8B8" stroke-width="1.5"/>
+<text x="374" y="100.2" font-size="15" fill="#1A1A1A" font-weight="600" font-style="normal" text-anchor="start">runs/&lt;ngày-giờ&gt;_&lt;tên&gt;/</text>
+<path d="M240,268 L300,268" fill="none" stroke="#1B2A57" stroke-width="2.2"/>
+<path d="M300,143 L300,435" fill="none" stroke="#1B2A57" stroke-width="2.2"/>
+<rect x="390" y="116" width="430" height="54" rx="4" fill="white" stroke="#777" stroke-width="1.5"/>
+<text x="406" y="148.6" font-size="16" fill="#1A1A1A" font-weight="700" font-style="normal" text-anchor="start">config.json</text>
+<text x="806" y="147.9" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="end">lệnh chạy, siêu tham số, môi trường</text>
+<path d="M300,143 L387,143" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="390" y="189" width="430" height="54" rx="4" fill="white" stroke="#777" stroke-width="1.5"/>
+<text x="406" y="221.6" font-size="16" fill="#1A1A1A" font-weight="700" font-style="normal" text-anchor="start">input.json</text>
+<text x="806" y="220.9" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="end">model gốc, dữ liệu + sha256, ví dụ</text>
+<path d="M300,216 L387,216" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="390" y="262" width="430" height="54" rx="4" fill="white" stroke="#777" stroke-width="1.5"/>
+<text x="406" y="294.6" font-size="16" fill="#1A1A1A" font-weight="700" font-style="normal" text-anchor="start">eval.json</text>
+<text x="806" y="293.9" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="end">điểm valid từng epoch, điểm test</text>
+<path d="M300,289 L387,289" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="390" y="335" width="430" height="54" rx="4" fill="white" stroke="#777" stroke-width="1.5"/>
+<text x="406" y="367.6" font-size="16" fill="#1A1A1A" font-weight="700" font-style="normal" text-anchor="start">output.json</text>
+<text x="806" y="366.9" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="end">giữ epoch nào, vì sao, sha256</text>
+<path d="M300,362 L387,362" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="390" y="408" width="430" height="54" rx="4" fill="#4F8F35" stroke="none" stroke-width="1.5"/>
+<text x="406" y="440.6" font-size="16" fill="white" font-weight="700" font-style="normal" text-anchor="start">checkpoint/</text>
+<text x="806" y="439.9" font-size="14" fill="white" font-weight="400" font-style="normal" text-anchor="end">trọng số của epoch tốt nhất</text>
+<path d="M300,435 L387,435" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="50" y="497" width="190" height="56" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="145.0" y="520.0" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">evaluate.py</text>
+<text x="145.0" y="541.9" font-size="14" fill="white" font-weight="400" font-style="normal" text-anchor="middle">chấm test</text>
+<path d="M240,525 L895,525 L895,289 L823,289" fill="none" stroke="#F79A2E" stroke-width="2.2" stroke-dasharray="8 6" marker-end="url(#mF79A2E)"/>
+<text x="570" y="512.9" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="middle">ghi thêm điểm test vào eval.json</text>
+<path d="M850,215 L962,215" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<circle cx="1050" cy="240" r="90" fill="#F79A2E" stroke="#D97F14" stroke-width="2"/>
+<text x="1050" y="226.3" font-size="18" fill="#1A1A1A" font-weight="700" font-style="normal" text-anchor="middle">INDEX.md</text>
+<text x="1050" y="247.8" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="middle">bảng so sánh</text>
+<text x="1050" y="266.0" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="middle">mọi lần train</text>
+</svg>

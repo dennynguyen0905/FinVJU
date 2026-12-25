@@ -1,0 +1,38 @@
+{
+  "base_model": {
+    "name": "ProsusAI/finbert",
+    "hf_commit": "0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031"
+  },
+  "data_files": [
+    {
+      "path": "data/pickle/train_set_50.pickle",
+      "bytes": 1508997,
+      "sha256": "d3b5a60e8875286d0ca860e957fecdb9a15df9b85a8d5637baf8d309615fb257"
+    },
+    {
+      "path": "data/pickle/valid_set_50.pickle",
+      "bytes": 167753,
+      "sha256": "c8a40c929e9e1af68236ea31c0dee2e1bdeca8a46425e42ee3486bf030ad04b5"
+    },
+    {
+      "path": "data/id_to_text/qid_to_text.pickle",
+      "bytes": 451948,
+      "sha256": "c412e4e37d7e98382ad7610f733ee10276e8fd0951fcd528b7c71bad729837b2"
+    },
+    {
+      "path": "data/id_to_text/docid_to_text.pickle",
+      "bytes": 44802304,
+      "sha256": "146be9380b90bb2cd612f76ebe7e044f840b2b923fa9f17a131d12bf1a860a31"
+    }
+  ],
+  "n_train_questions": 20,
+  "n_valid_questions": 10,
+  "n_train_pairs_per_epoch": 150,
+  "n_positive_pairs": 30,
+  "format": "[CLS] câu hỏi [SEP] đoạn trả lời [SEP] -> nhãn 1 (đúng) / 0 (sai)",
+  "example": {
+    "question": "Applying for and receiving business credit",
+    "passage": "Banks will usually look at 2 years worth of tax returns for issuing business credit.  If those aren't available (for instance, for recently formed businesses), they will look at the personal returns of the owners. Unfortunately, it sounds like your friend is in the latter category. Bringing in anoth",
+    "label": 1
+  }
+}

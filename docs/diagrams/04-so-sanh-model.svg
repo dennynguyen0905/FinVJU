@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="Segoe UI, Open Sans, Arial, sans-serif"><defs><marker id="m1B2A57" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1B2A57"/></marker><marker id="mF79A2E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#F79A2E"/></marker><marker id="mC8322B" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C8322B"/></marker></defs><rect width="100%" height="100%" fill="white"/>
+<text x="600.0" y="45.1" font-size="26" fill="#1A1A1A" font-weight="700" font-style="normal" text-anchor="middle">Ba model, cùng một đề thi</text>
+<path d="M0,310 H1200" stroke="#5AA2F7" stroke-width="20"/>
+<path d="M225,310 C290,310 280,170 350,170 H880" fill="none" stroke="#E8961E" stroke-width="20"/>
+<rect x="345" y="145" width="200" height="50" rx="25" fill="white" stroke="#E8961E" stroke-width="4"/>
+<text x="445" y="175.9" font-size="17" fill="#1A1A1A" font-weight="700" font-style="normal" text-anchor="middle">finbert</text>
+<circle cx="640" cy="170" r="22" fill="#E8961E" stroke="white" stroke-width="4"/>
+<text x="640" y="136.9" font-size="14" fill="#E8961E" font-weight="700" font-style="italic" text-anchor="middle">TRAIN</text>
+<circle cx="760" cy="170" r="22" fill="#E8961E" stroke="white" stroke-width="4"/>
+<text x="760" y="136.9" font-size="14" fill="#E8961E" font-weight="700" font-style="italic" text-anchor="middle">VALID</text>
+<circle cx="880" cy="170" r="22" fill="#E8961E" stroke="white" stroke-width="4"/>
+<text x="880" y="136.9" font-size="14" fill="#E8961E" font-weight="700" font-style="italic" text-anchor="middle">TEST</text>
+<path d="M225,310 C290,310 280,425 350,425 H880" fill="none" stroke="#1414F0" stroke-width="20"/>
+<rect x="345" y="400" width="200" height="50" rx="25" fill="white" stroke="#1414F0" stroke-width="4"/>
+<text x="445" y="430.9" font-size="17" fill="#1A1A1A" font-weight="700" font-style="normal" text-anchor="middle">bert-base</text>
+<circle cx="640" cy="425" r="22" fill="#1414F0" stroke="white" stroke-width="4"/>
+<text x="640" y="391.9" font-size="14" fill="#1414F0" font-weight="700" font-style="italic" text-anchor="middle">TRAIN</text>
+<circle cx="760" cy="425" r="22" fill="#1414F0" stroke="white" stroke-width="4"/>
+<text x="760" y="391.9" font-size="14" fill="#1414F0" font-weight="700" font-style="italic" text-anchor="middle">VALID</text>
+<circle cx="880" cy="425" r="22" fill="#1414F0" stroke="white" stroke-width="4"/>
+<text x="880" y="391.9" font-size="14" fill="#1414F0" font-weight="700" font-style="italic" text-anchor="middle">TEST</text>
+<path d="M225,310 C290,310 280,540 350,540 H880" fill="none" stroke="#6FBF4B" stroke-width="20"/>
+<rect x="345" y="515" width="200" height="50" rx="25" fill="white" stroke="#6FBF4B" stroke-width="4"/>
+<text x="445" y="546.0" font-size="17" fill="#1A1A1A" font-weight="700" font-style="normal" text-anchor="middle">msmarco-minilm</text>
+<circle cx="640" cy="540" r="22" fill="#6FBF4B" stroke="white" stroke-width="4"/>
+<text x="640" y="506.9" font-size="14" fill="#6FBF4B" font-weight="700" font-style="italic" text-anchor="middle">TRAIN</text>
+<circle cx="760" cy="540" r="22" fill="#6FBF4B" stroke="white" stroke-width="4"/>
+<text x="760" y="506.9" font-size="14" fill="#6FBF4B" font-weight="700" font-style="italic" text-anchor="middle">VALID</text>
+<circle cx="880" cy="540" r="22" fill="#6FBF4B" stroke="white" stroke-width="4"/>
+<text x="880" y="506.9" font-size="14" fill="#6FBF4B" font-weight="700" font-style="italic" text-anchor="middle">TEST</text>
+<rect x="18" y="284" width="140" height="52" rx="26" fill="white" stroke="#3E6FB5" stroke-width="4"/>
+<text x="88" y="315.9" font-size="17" fill="#1A1A1A" font-weight="700" font-style="normal" text-anchor="middle">BM25 (mốc)</text>
+<circle cx="225" cy="310" r="24" fill="#5AA2F7" stroke="white" stroke-width="4"/>
+<circle cx="880" cy="310" r="24" fill="#5AA2F7" stroke="white" stroke-width="4"/>
+<g transform="translate(215,215)"><path d="M-34,-32 h68 v64 h-68 z M-34,-14 h68 M-11,-32 v64 M12,-32 v64 M-34,2 h68 M-34,17 h68" fill="none" stroke="#1A1A1A" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="215" y="159.9" font-size="14" fill="#2F7BD9" font-weight="700" font-style="italic" text-anchor="middle">50 ỨNG VIÊN MỖI CÂU</text>
+<text x="612" y="344.9" font-size="14" fill="#2F7BD9" font-weight="600" font-style="normal" text-anchor="middle">Mốc trên test: nDCG@10 0,246 · MRR@10 0,305 · P@1 0,228</text>
+<path d="M970,90 h190 a14,14 0 0 1 14,14 v76 a14,14 0 0 1 -14,14 h-190 a14,14 0 0 1 -14,-14 v-76 a14,14 0 0 1 14,-14 z" fill="#F5C6C9" stroke="#666" stroke-width="1.5"/>
+<text x="1065" y="124.9" font-size="18" fill="#1A1A1A" font-weight="600" font-style="normal" text-anchor="middle">Model nào đưa</text>
+<text x="1065" y="148.3" font-size="18" fill="#1A1A1A" font-weight="600" font-style="normal" text-anchor="middle">đáp án đúng lên</text>
+<text x="1065" y="171.7" font-size="18" fill="#1A1A1A" font-weight="600" font-style="normal" text-anchor="middle">đầu tốt nhất?</text>
+<path d="M1065,194 L1065,540 L908,540" fill="none" stroke="#C8322B" stroke-width="2.2" stroke-dasharray="8 6" marker-end="url(#mC8322B)"/>
+<path d="M1065,310 L910,310" fill="none" stroke="#C8322B" stroke-width="2.2" stroke-dasharray="8 6" marker-end="url(#mC8322B)"/>
+<path d="M1065,425 L908,425" fill="none" stroke="#C8322B" stroke-width="2.2" stroke-dasharray="8 6" marker-end="url(#mC8322B)"/>
+<path d="M956,170 L906,170" fill="none" stroke="#C8322B" stroke-width="2.2" stroke-dasharray="8 6" marker-end="url(#mC8322B)"/>
+<text x="600" y="606.9" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="middle">Mọi nhánh xếp hạng lại đúng 50 ứng viên của BM25, nên điểm so sánh được với nhau. Kết quả: runs/INDEX.md</text>
+</svg>
