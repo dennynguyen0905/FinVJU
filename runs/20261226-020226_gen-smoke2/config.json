@@ -1,0 +1,33 @@
+{
+  "run_id": "20261226-020226_gen-smoke2",
+  "status": "xong",
+  "kind": "thử (160 câu)",
+  "started_at": "2026-12-26T02:02:26",
+  "finished_at": "2026-12-26T02:03:41",
+  "duration_s": 75,
+  "command": "python src/train_gen.py --model ProsusAI/finbert --retriever 20261225-234822_finqa-finbert --name gen-smoke2 --limit 160 --epochs 2 --accum 2",
+  "hyperparameters": {
+    "data": "finqa-gen",
+    "model": "ProsusAI/finbert",
+    "retriever": "20261225-234822_finqa-finbert",
+    "name": "gen-smoke2",
+    "epochs": 2,
+    "lr": 2e-05,
+    "lr_decoder": 0.0002,
+    "batch_size": 16,
+    "accum": 2,
+    "max_len": 512,
+    "top_facts": 3,
+    "lookup": 0.15,
+    "dropout": 0.1,
+    "warmup": 0.05,
+    "seed": 42,
+    "limit": 160
+  },
+  "environment": {
+    "python": "3.11.9",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.27.0",
+    "gpu": "NVIDIA RTX 2000 Ada Generation"
+  }
+}

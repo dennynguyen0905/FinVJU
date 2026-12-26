@@ -1,0 +1,29 @@
+{
+  "run_id": "20261226-115937_vi-en",
+  "status": "dừng giữa chừng",
+  "kind": "đầy đủ",
+  "started_at": "2026-12-26T11:59:37",
+  "finished_at": null,
+  "duration_s": null,
+  "command": "python src/train_translate.py --name vi-en",
+  "hyperparameters": {
+    "data": "vi-en",
+    "name": "vi-en",
+    "model": "Helsinki-NLP/opus-mt-vi-en",
+    "epochs": 3,
+    "lr": 5e-05,
+    "batch_size": 64,
+    "max_len": 160,
+    "ask_weight": 2,
+    "terms": 4000,
+    "seed": 42,
+    "limit": 0
+  },
+  "environment": {
+    "python": "3.11.9",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.27.0",
+    "gpu": "NVIDIA RTX 2000 Ada Generation"
+  },
+  "error": "Claude Code tự dừng vì máy hết RAM, sau epoch 2/3; lô 64 làm GPU 16 GB tràn sang RAM"
+}

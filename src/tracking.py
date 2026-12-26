@@ -8,7 +8,11 @@ runs/
     ├── output.json               # checkpoint nào được giữ, ở epoch nào, vì sao, sha256
     ├── eval.json                 # điểm valid từng epoch + điểm do evaluate.py chấm
     └── checkpoint/               # trọng số + tokenizer của epoch tốt nhất
+
+Run bị ngắt đột ngột (mất điện, khởi động lại máy) không tự ghi được trạng thái cuối. Đóng nó bằng:
+    python src/tracking.py --close <run_id> --reason "máy khởi động lại"
 """
+import argparse
 import hashlib
 import json
 import platform
@@ -23,11 +27,26 @@ import transformers
 from huggingface_hub import try_to_load_from_cache
 
 from data import DATA, ROOT
+from metrics import TASK_METRICS
 
 RUNS = ROOT / "runs"
-METRICS = ("nDCG@10", "MRR@10", "P@1")
-DATA_FILES = ("pickle/train_set_50.pickle", "pickle/valid_set_50.pickle",
-              "id_to_text/qid_to_text.pickle", "id_to_text/docid_to_text.pickle")
+METRICS = TASK_METRICS["fiqa"]
+_FINQA = ("finqa/train.json", "finqa/dev.json")
+_MULTI = tuple(f"{d}/{s}.json" for d in ("finqa", "finqa_vi", "vi_native") for s in ("train", "dev"))
+# Mỗi loại bài toán: tên trong INDEX.md, metric, file dữ liệu, mốc so sánh trong results/
+TASKS = {
+    "fiqa": {"title": "FiQA: xếp hạng câu trả lời", "metrics": METRICS, "baseline": "bm25-baseline",
+             "files": ("pickle/train_set_50.pickle", "pickle/valid_set_50.pickle",
+                       "id_to_text/qid_to_text.pickle", "id_to_text/docid_to_text.pickle")},
+    "finqa": {"title": "FinQA: tìm dòng chứng cứ trong trang báo cáo", "metrics": TASK_METRICS["finqa"],
+              "baseline": "finqa-bm25", "files": _FINQA},
+    "finqa-gen": {"title": "FinQA: sinh phép tính ra đáp số", "metrics": ("ExeAcc", "ProgAcc"), "baseline": None, "files": _FINQA},
+    "vi-en": {"title": "Dịch câu hỏi Việt sang Anh", "metrics": ("WordF1",), "baseline": None, "files": ["finqa/train.json", "finqa/dev.json", "finqa_vi/train.json", "finqa_vi/dev.json"]},
+    "finqa-m": {"title": "Tìm dòng, tiếng Anh và tiếng Việt (trung bình các bản ngôn ngữ, không so với bảng tiếng Anh)", "metrics": TASK_METRICS["finqa"],
+                "baseline": None, "files": _MULTI},
+    "finqa-gen-m": {"title": "Tính đáp số, tiếng Anh và tiếng Việt (trung bình các bản ngôn ngữ, không so với bảng tiếng Anh)", "metrics": ("ExeAcc", "ProgAcc"),
+                    "baseline": None, "files": _MULTI},
+}
 
 
 def write_json(path, obj):
@@ -62,6 +81,7 @@ class Run:
     def __init__(self, name, args):
         if not re.fullmatch(r"[\w.-]+", name):
             raise ValueError(f"--name chỉ gồm chữ, số, '.', '_', '-': {name!r}")
+        self.task = args.get("data", "fiqa")
         self.id = f"{datetime.now():%Y%m%d-%H%M%S}_{name}"
         self.dir = RUNS / self.id
         self.dir.mkdir(parents=True)
@@ -94,7 +114,7 @@ class Run:
         write_json(self.dir / "input.json", {
             "base_model": {"name": base_model, "hf_commit": hf_commit(base_model)},
             "data_files": [{"path": f"data/{f}", "bytes": (DATA / f).stat().st_size, "sha256": sha256(DATA / f)}
-                           for f in DATA_FILES],
+                           for f in TASKS[self.task]["files"] if (DATA / f).exists()],
             "n_train_questions": len(train),
             "n_valid_questions": len(valid),
             "n_train_pairs_per_epoch": len(pairs),
@@ -103,13 +123,32 @@ class Run:
             "example": {"question": q, "passage": p[:300], "label": y},
         })
 
+    def log_custom_input(self, base_model, extra_files, info):
+        """Đầu vào của bài toán không phải dạng cặp (ví dụ sinh phép tính). extra_files: đường dẫn tính từ gốc dự án."""
+        files = [f"data/{f}" for f in TASKS[self.task]["files"] if (DATA / f).exists()] + list(extra_files)
+        write_json(self.dir / "input.json", {
+            "base_model": {"name": base_model, "hf_commit": hf_commit(base_model)},
+            "data_files": [{"path": f, "bytes": (ROOT / f).stat().st_size, "sha256": sha256(ROOT / f)} for f in files], **info})
+
+    def guard(self, fn):
+        """Chạy fn và luôn ghi trạng thái cuối, kể cả khi lỗi hoặc bị dừng."""
+        try:
+            fn()
+        except KeyboardInterrupt:
+            self.finish("dừng giữa chừng")
+            raise
+        except Exception as e:
+            self.finish("lỗi", f"{type(e).__name__}: {e}")
+            raise
+        self.finish("xong")
+
     def log_epoch(self, rec):
         self.eval["valid_per_epoch"].append(rec)
         self._save()
 
-    def log_best(self, epoch, value):
+    def log_best(self, epoch, value, metric="nDCG@10"):
         self.output = {"checkpoint": "checkpoint/", "best_epoch": epoch,
-                       "selected_by": "valid nDCG@10 cao nhất", "valid_nDCG@10": value}
+                       "selected_by": f"valid {metric} cao nhất", f"valid_{metric}": value}
         write_json(self.dir / "output.json", self.output)
 
     def finish(self, status, error=None):
@@ -135,31 +174,55 @@ def record_eval(model_path, key, result):
     return True
 
 
-def _scores(d, prefix=""):
-    return " / ".join(f"{d[prefix + m]:.3f}" for m in METRICS) if d else "–"
+def _scores(d, metrics, prefix=""):
+    return " / ".join(f"{d[prefix + m]:.3f}" for m in metrics) if d else "–"
+
+
+def _row(cfg_path, c, metrics):
+    h, ev, out = c["hyperparameters"], read_json(cfg_path.parent / "eval.json"), read_json(cfg_path.parent / "output.json")
+    best = next((r for r in ev.get("valid_per_epoch", []) if r["epoch"] == out.get("best_epoch")), None)
+    minutes = f"{c['duration_s'] / 60:.1f}" if c.get("duration_s") is not None else "–"
+    return (f"| [{c['run_id']}]({c['run_id']}/) | {c['kind']} | {c['status']} | {h['model']} "
+            f"| {h['epochs']} · {h['lr']:g} · {h['batch_size']} · {h.get('max_len', '–')} · {h.get('neg_per_pos', '–')} "
+            f"| {out.get('best_epoch', '–')} | {_scores(best, metrics, 'valid_')} "
+            f"| {_scores(ev.get('evaluations', {}).get('test'), metrics)} | {minutes} |")
 
 
 def update_index():
-    """Sinh lại runs/INDEX.md từ các file json (mới nhất ở trên)."""
-    base = {s: read_json(ROOT / "results" / f"bm25-baseline_{s}.json") for s in ("valid", "test")}
+    """Sinh lại runs/INDEX.md từ các file json: mỗi bài toán một bảng, mới nhất ở trên."""
+    runs = [(p, c) for p in sorted(RUNS.glob("*/config.json"), reverse=True) if "run_id" in (c := read_json(p))]
     lines = ["# Các lần train", "",
-             "File này do `src/tracking.py` tự sinh, **không sửa tay**. Điểm ghi theo thứ tự "
-             "nDCG@10 / MRR@10 / P@1. Lần chạy loại \"thử\" chỉ để kiểm tra code, không dùng để so sánh.", "",
-             "| Run | Loại | Trạng thái | Model gốc | epoch · lr · batch · max_len · neg | Epoch tốt nhất "
-             "| Valid | Test | Phút |",
-             "|---|---|---|---|---|---|---|---|---|",
-             f"| *mốc BM25* | | | | | | {_scores(base['valid'])} | {_scores(base['test'])} | |"]
-    for cfg_path in sorted(RUNS.glob("*/config.json"), reverse=True):
-        c = read_json(cfg_path)
-        if "run_id" not in c:
+             "File này do `src/tracking.py` tự sinh, **không sửa tay**. Lần chạy loại \"thử\" chỉ để kiểm tra code, "
+             "không dùng để so sánh."]
+    for task, t in TASKS.items():
+        rows = [_row(p, c, t["metrics"]) for p, c in runs if c["hyperparameters"].get("data", "fiqa") == task]
+        base = {s: read_json(ROOT / "results" / f"{t['baseline']}_{s}.json") for s in ("valid", "test")} if t["baseline"] else {}
+        if not rows:
             continue
-        h, ev, out = c["hyperparameters"], read_json(cfg_path.parent / "eval.json"), read_json(cfg_path.parent / "output.json")
-        best = next((r for r in ev.get("valid_per_epoch", []) if r["epoch"] == out.get("best_epoch")), None)
-        minutes = f"{c['duration_s'] / 60:.1f}" if c.get("duration_s") is not None else "–"
-        lines.append(
-            f"| [{c['run_id']}]({c['run_id']}/) | {c['kind']} | {c['status']} | {h['model']} "
-            f"| {h['epochs']} · {h['lr']:g} · {h['batch_size']} · {h['max_len']} · {h['neg_per_pos']} "
-            f"| {out.get('best_epoch', '–')} | {_scores(best, 'valid_')} "
-            f"| {_scores(ev.get('evaluations', {}).get('test'))} | {minutes} |")
+        lines += ["", f"## {t['title']}", "", f"Điểm ghi theo thứ tự {' / '.join(t['metrics'])}.", "",
+                  "| Run | Loại | Trạng thái | Model gốc | epoch · lr · batch · max_len · neg | Epoch tốt nhất | Valid | Test | Phút |",
+                  "|---|---|---|---|---|---|---|---|---|"]
+        if base:
+            lines.append(f"| *mốc BM25* | | | | | | {_scores(base['valid'], t['metrics'])} | {_scores(base['test'], t['metrics'])} | |")
+        lines += rows
     RUNS.mkdir(exist_ok=True)
     (RUNS / "INDEX.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def close_interrupted(run_id, reason):
+    """Ghi "dừng giữa chừng" cho run bị ngắt đột ngột. Giữ nguyên điểm và checkpoint đã có; không biết giờ dừng nên để trống."""
+    d = RUNS / run_id
+    c = read_json(d / "config.json")
+    if c.get("status") != "đang chạy":
+        raise SystemExit(f"{run_id}: trạng thái là {c.get('status')!r}, chỉ đóng được run \"đang chạy\"")
+    write_json(d / "config.json", {**c, "status": "dừng giữa chừng", "error": reason})
+    update_index()
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--close", required=True, metavar="RUN_ID", help="chỉ dùng khi chắc chắn run đó không còn chạy")
+    ap.add_argument("--reason", required=True)
+    a = ap.parse_args()
+    close_interrupted(a.close, a.reason)
+    print("đã đóng", a.close)

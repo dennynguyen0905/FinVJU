@@ -41,11 +41,12 @@ class Diagram:
 
     def box(self, x, y, w, h, title, sub=None, fill=BLUE):
         self.rect(x, y, w, h, fill)
+        c = INK if fill == ORANGE else "white"
         if sub:
-            self.text(x + w / 2, y + h / 2 - 11, title, 17, "white", 600)
-            self.text(x + w / 2, y + h / 2 + 12, sub, 14, "white")
+            self.text(x + w / 2, y + h / 2 - 11, title, 17, c, 600)
+            self.text(x + w / 2, y + h / 2 + 12, sub, 14, c)
         else:
-            self.text(x + w / 2, y + h / 2, title, 17, "white", 600)
+            self.text(x + w / 2, y + h / 2, title, 17, c, 600)
 
     def panel(self, x, y, w, h, label):
         self.rect(x, y, w, h, "#EFEFEF", "#B8B8B8", r=6)
@@ -256,10 +257,98 @@ def ghi_lai():
     return d
 
 
+def hoi_bao_cao():
+    d = Diagram("06-hoi-dap-bao-cao", 1240, 640, "Hỏi đáp trên một file báo cáo tài chính")
+    d.box(40, 90, 200, 66, "File PDF", "tiếng Anh hoặc tiếng Việt")
+    d.arrow([(240, 123), (297, 123)])
+    d.box(300, 90, 330, 66, "Tách câu và dòng bảng", "nhớ số trang, tên cột, mục cha")
+    d.arrow([(630, 123), (687, 123)])
+    d.box(690, 90, 250, 66, "900 đến 3.900 dòng", "mỗi dòng là một ứng viên")
+    d.box(970, 90, 230, 66, "Câu hỏi", "tiếng Anh hoặc tiếng Việt")
+    d.panel(40, 215, 560, 330, "Giai đoạn 1: tìm đúng dòng")
+    d.arrow([(815, 156), (815, 185), (268, 185), (268, 262)])
+    d.arrow([(1085, 156), (1085, 185), (815, 185)], head=False)
+    d.box(70, 265, 220, 66, "BM25", "giữ 200 dòng trùng từ khóa")
+    d.arrow([(180, 331), (180, 360)])
+    d.circle(180, 445, 82, ["Model", "tìm dòng"], ["chấm từng dòng"])
+    d.arrow([(290, 298), (440, 298), (440, 407)])
+    d.text(365, 281, "thứ hạng BM25", 14, weight=600)
+    d.arrow([(262, 445), (327, 445)])
+    d.box(330, 410, 240, 70, "Gộp hai thứ hạng", "bỏ dòng lặp ở trang khác")
+    d.text(450, 510, "giữ 5 dòng đầu", 14, weight=600)
+    d.panel(660, 215, 540, 330, "Giai đoạn 2: tính đáp số")
+    d.arrow([(570, 445), (694, 445)])
+    d.circle(780, 445, 82, ["Model sinh", "phép tính"], ["chọn số, chọn phép"])
+    d.text(780, 298, ["Model không tự viết ra con số,", "chỉ chọn số có trong các dòng", "hoặc hằng số như 100"], 14)
+    d.arrow([(862, 445), (917, 445)])
+    d.box(920, 410, 250, 70, "Máy thực thi", "(383285 − 394328) ÷ 394328")
+    d.arrow([(1045, 410), (1045, 351)])
+    d.box(920, 283, 250, 66, "Đáp số: −2,8%", "kèm công thức", fill=GREEN)
+    d.arrow([(450, 480), (450, 495)], head=False)
+    d.arrow([(450, 525), (450, 592), (497, 592)])
+    d.box(500, 566, 300, 52, "Dòng trích dẫn kèm số trang", fill=GREEN)
+    d.text(820, 592, "luôn hiện, để người đọc tự kiểm tra lại", 14, anchor="start")
+    return d
+
+
+def train_finqa():
+    d = Diagram("07-huan-luyen-finqa", 1200, 560, "Hai model của phần báo cáo được train thế nào")
+    d.box(290, 70, 620, 50, "FinQA: 8.281 câu hỏi trên trang báo cáo thật")
+    d.arrow([(600, 120), (600, 146), (290, 146), (290, 176)])
+    d.arrow([(600, 146), (910, 146), (910, 176)])
+    d.panel(40, 178, 500, 300, "Model tìm dòng (src/train.py)")
+    d.box(70, 215, 440, 60, "Câu hỏi + 1 dòng của trang", "53.441 cặp mỗi epoch, 1 dòng đúng ghép 4 dòng sai")
+    d.arrow([(290, 275), (290, 302)])
+    d.box(70, 304, 440, 60, "FinBERT, BERT-base hoặc MiniLM", "học trả lời: dòng này có cần cho câu hỏi không?", fill=ORANGE)
+    d.arrow([(290, 364), (290, 391)])
+    d.box(70, 393, 440, 60, "Giữ epoch có Recall@3 cao nhất", "trên 883 câu valid", fill=GREEN)
+    d.panel(660, 178, 500, 300, "Model sinh phép tính (src/train_gen.py)")
+    d.box(690, 215, 440, 60, "Câu hỏi + các dòng tìm được", "thêm 15% câu tra một con số, tự sinh từ bảng")
+    d.arrow([(910, 275), (910, 302)])
+    d.box(690, 304, 440, 60, "Encoder + decoder LSTM", "học viết: subtract(a, b), divide(#0, b)", fill=ORANGE)
+    d.arrow([(910, 364), (910, 391)])
+    d.box(690, 393, 440, 60, "Giữ epoch có nhiều đáp số đúng nhất", "trên 883 câu valid", fill=GREEN)
+    d.arrow([(510, 423), (600, 423), (600, 245), (687, 245)], ORANGE, dash=True)
+    d.text(600, 512, "Nét đứt: model tìm dòng phải train xong trước, vì kết quả của nó là đầu vào của model sinh phép tính.", 14)
+    d.text(600, 536, "Test (1.147 câu) để riêng, chỉ chấm một lần ở cuối.", 14)
+    return d
+
+
+def tieng_viet():
+    d = Diagram("08-tieng-viet", 1240, 720, "Phần tiếng Việt: dữ liệu để train và lúc trả lời")
+    d.panel(40, 70, 1160, 300, "Khi train")
+    d.box(70, 110, 330, 60, "FinQA tiếng Anh", "7.134 câu train và valid")
+    d.arrow([(400, 140), (447, 140)])
+    d.box(450, 110, 330, 60, "Dịch bằng MADLAD-400", "con số giữ nguyên, sai thì dịch lại", fill=ORANGE)
+    d.arrow([(780, 140), (827, 140)])
+    d.box(830, 110, 340, 60, "Bốn bản của mỗi câu", "Anh, Việt, và hai bản hỏi chéo")
+    d.box(70, 200, 330, 60, "Báo cáo của 100 công ty Việt Nam", "chia train, valid, test theo công ty")
+    d.arrow([(400, 230), (447, 230)])
+    d.box(450, 200, 330, 60, "Tự sinh câu hỏi từ bảng", "biết chắc dòng đúng và đáp số", fill=ORANGE)
+    d.arrow([(780, 230), (827, 230)])
+    d.box(830, 200, 340, 60, "8.000 câu trên báo cáo Việt thật", "tra số, tăng giảm, tỷ trọng, hệ số")
+    d.arrow([(1000, 170), (1000, 197)], head=False)
+    d.arrow([(1000, 260), (1000, 287)])
+    d.box(450, 290, 720, 56, "Một model tìm dòng (BGE-M3) và một model tính (XLM-RoBERTa) cho cả hai thứ tiếng", fill=GREEN)
+    d.panel(40, 400, 1160, 280, "Khi trả lời")
+    d.box(70, 440, 250, 60, "Báo cáo tiếng Việt", "thường là ảnh quét")
+    d.arrow([(320, 470), (367, 470)])
+    d.box(370, 440, 330, 60, "Đọc chữ ngay trên máy chủ", "PP-OCRv6 đọc số, PaddleOCR-VL đọc chữ", fill=ORANGE)
+    d.arrow([(700, 470), (747, 470)])
+    d.box(750, 440, 420, 60, "Dựng bảng theo mẫu Việt Nam", "bỏ cột mã số; “Số đầu năm” thành ngày cụ thể")
+    d.arrow([(960, 500), (960, 607)])
+    d.box(70, 530, 250, 60, "Hỏi Việt, báo cáo Anh", "không có từ khóa chung")
+    d.arrow([(320, 560), (367, 560)])
+    d.box(370, 530, 330, 60, "Dịch câu hỏi sang tiếng Anh", "model dịch nhỏ, train theo từ tài chính", fill=ORANGE)
+    d.arrow([(535, 590), (535, 635), (747, 635)])
+    d.box(750, 610, 420, 50, "Tìm dòng rồi tính như sơ đồ 6", fill=GREEN)
+    return d
+
+
 if __name__ == "__main__":
     browser = next((b for b in BROWSERS if Path(b).exists()), None)
     jobs = []
-    for make in (tong_quan, du_lieu, huan_luyen, cac_nhanh, ghi_lai):
+    for make in (tong_quan, du_lieu, huan_luyen, cac_nhanh, ghi_lai, hoi_bao_cao, train_finqa, tieng_viet):
         d = make()
         svg = d.save()
         print("đã vẽ", svg.name)

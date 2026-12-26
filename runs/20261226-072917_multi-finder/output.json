@@ -1,0 +1,28 @@
+{
+  "checkpoint": "checkpoint/",
+  "best_epoch": 2,
+  "selected_by": "valid Recall@3 cao nhất",
+  "valid_Recall@3": 0.9167165507199477,
+  "files": [
+    {
+      "name": "config.json",
+      "bytes": 842,
+      "sha256": "1ea7b73220b739fa7760196b1cba34cc93ffd39eb04d05a9270837370d1d556c"
+    },
+    {
+      "name": "model.safetensors",
+      "bytes": 1135559698,
+      "sha256": "e34104f8667f550573f70bfe89819a7412866eb14611dcb1b51d253224ad9887"
+    },
+    {
+      "name": "tokenizer.json",
+      "bytes": 17098336,
+      "sha256": "60efee111aa66f14d61b714a328d8a06893d479840f27df7e60e89d5906fa10d"
+    },
+    {
+      "name": "tokenizer_config.json",
+      "bytes": 409,
+      "sha256": "9dc74fea52f2666f23d5f5d52d9e2983adc82c00c9a35dadc39346ecbc9aa53a"
+    }
+  ]
+}

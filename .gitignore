@@ -4,6 +4,11 @@ __pycache__/
 data/
 # Trọng số quá nặng cho git; file .json và INDEX.md của mỗi run vẫn được commit
 runs/*/checkpoint/
+runs/*/resume.*
 results/*_limit*.json
+results/rankings/*_limit*.json
+results/rankings/*_train.json
 install_*.log
 install_done.flag
+# Lịch sử hỏi đáp của demo, chỉ nằm trên máy
+results/demo_history.jsonl

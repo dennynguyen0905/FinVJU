@@ -1,0 +1,6 @@
+{
+  "checkpoint": "checkpoint/",
+  "best_epoch": 2,
+  "selected_by": "valid Recall@3 cao nhất",
+  "valid_Recall@3": 0.9029350698376745
+}

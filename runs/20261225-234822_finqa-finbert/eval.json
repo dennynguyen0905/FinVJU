@@ -1,0 +1,54 @@
+{
+  "valid_per_epoch": [
+    {
+      "epoch": 1,
+      "train_loss": 0.2592188385193981,
+      "time_s": 438.5470407009125,
+      "valid_Recall@3": 0.8906123604594722,
+      "valid_Recall@5": 0.9362508763414761,
+      "valid_MRR@10": 0.933872620395837
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.17430655455673366,
+      "time_s": 442.7187955379486,
+      "valid_Recall@3": 0.8978320660087361,
+      "valid_Recall@5": 0.9432818314188641,
+      "valid_MRR@10": 0.9358118067914223
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.13425839888333352,
+      "time_s": 437.40363597869873,
+      "valid_Recall@3": 0.9041147602869004,
+      "valid_Recall@5": 0.9360122418163186,
+      "valid_MRR@10": 0.939426378327851
+    }
+  ],
+  "evaluations": {
+    "valid": {
+      "evaluated_at": "2026-12-26T01:51:44",
+      "name": "20261225-234822_finqa-finbert",
+      "data": "finqa",
+      "split": "valid",
+      "n_questions": 883,
+      "avg_candidates": 30.389580973952434,
+      "Recall@3": 0.9041147602869004,
+      "Recall@5": 0.9360122418163186,
+      "MRR@10": 0.939426378327851,
+      "max_len": 256
+    },
+    "train": {
+      "evaluated_at": "2026-12-26T01:54:57",
+      "name": "20261225-234822_finqa-finbert",
+      "data": "finqa",
+      "split": "train",
+      "n_questions": 6251,
+      "avg_candidates": 30.611742121260598,
+      "Recall@3": 0.9512618933351629,
+      "Recall@5": 0.9752523405778886,
+      "MRR@10": 0.970575818980074,
+      "max_len": 256
+    }
+  }
+}

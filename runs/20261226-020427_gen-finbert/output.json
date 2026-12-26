@@ -1,0 +1,33 @@
+{
+  "checkpoint": "checkpoint/",
+  "best_epoch": 29,
+  "selected_by": "valid ExeAcc cao nhất",
+  "valid_ExeAcc": 0.5764439411098528,
+  "files": [
+    {
+      "name": "config.json",
+      "bytes": 964,
+      "sha256": "c5cc4ab87d7414017357a9ba49debd5ca27046e6afd9a349746fa1fa66278512"
+    },
+    {
+      "name": "generator.json",
+      "bytes": 127,
+      "sha256": "69fe7d09850ca62eab4de3a5efd70484eb4d2d2d549dd8fd11fab34bde2ab74a"
+    },
+    {
+      "name": "model.pt",
+      "bytes": 240363139,
+      "sha256": "30217962da69260353bbd90db8a19b889f3846f80f1f484aa2094ae70724e45e"
+    },
+    {
+      "name": "tokenizer.json",
+      "bytes": 711647,
+      "sha256": "fd823293c3376ed9d85ead2b0de5e6c80f642b8d8de20f4ad8b8745c57ec2107"
+    },
+    {
+      "name": "tokenizer_config.json",
+      "bytes": 366,
+      "sha256": "71cd48543bec670f50e0c9c3556df16b1f58ea720ead6a1b4675f08870c60b17"
+    }
+  ]
+}

@@ -1,10 +1,10 @@
 {
   "run_id": "20261225-113634_finbert",
-  "status": "đang chạy",
+  "status": "xong",
   "kind": "đầy đủ",
   "started_at": "2026-12-25T11:36:34",
-  "finished_at": null,
-  "duration_s": null,
+  "finished_at": "2026-12-25T12:25:04",
+  "duration_s": 2910,
   "command": "python src\\train.py --model ProsusAI/finbert --name finbert",
   "hyperparameters": {
     "model": "ProsusAI/finbert",

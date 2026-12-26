@@ -1,0 +1,39 @@
+{
+  "base_model": {
+    "name": "ProsusAI/finbert",
+    "hf_commit": "0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031"
+  },
+  "data_files": [
+    {
+      "path": "data/finqa/train.json",
+      "bytes": 78216616,
+      "sha256": "49f237eb9779b569473b26b08048867d04635a7cc39ad6a7a5664c55bb428db6"
+    },
+    {
+      "path": "data/finqa/dev.json",
+      "bytes": 10954658,
+      "sha256": "a847fb7e0d61a3125a1e2909852df6b89f1ee64d2c5ff1bf689e332214deee51"
+    },
+    {
+      "path": "results/rankings/finqa-bm25_train.json",
+      "bytes": 6293007,
+      "sha256": "f6164a7a3bc982e687bb88f4a7d11020700dad8dfbcf19b688dc471803a4e8ad"
+    },
+    {
+      "path": "results/rankings/finqa-bm25_valid.json",
+      "bytes": 881688,
+      "sha256": "3445d565e129998bf8c89b5a9c3af6d65b3e8bad289392feca9ce64398188071"
+    }
+  ],
+  "retriever": "finqa-bm25",
+  "n_train_examples": 368,
+  "n_train_usable": 368,
+  "n_valid_questions": 64,
+  "n_valid_lookup": 20,
+  "format": "[CLS] câu hỏi [SEP] các dòng chứng cứ [SEP] -> chương trình",
+  "example": {
+    "question": "what is the the interest expense in 2009?",
+    "facts": "if libor changes by 100 basis points , our annual interest expense would change by $ 3.8 million . currently , our largest foreign currency exposure is the euro , primarily because our european operations have the highest proportion of our local currency denominated expenses . dollar , would have on the fair value of our forward exchange contracts as of october 31 , 2009 and november 1 , 2008: .",
+    "program": "divide(100, 100), divide(3.8, #0)"
+  }
+}

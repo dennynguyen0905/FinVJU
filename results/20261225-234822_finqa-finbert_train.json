@@ -1,0 +1,10 @@
+{
+  "name": "20261225-234822_finqa-finbert",
+  "data": "finqa",
+  "split": "train",
+  "n_questions": 6251,
+  "avg_candidates": 30.611742121260598,
+  "Recall@3": 0.9512618933351629,
+  "Recall@5": 0.9752523405778886,
+  "MRR@10": 0.970575818980074
+}

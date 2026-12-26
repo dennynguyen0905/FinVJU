@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hỏi đáp tài chính</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  color-scheme: light;
+  --blue: #1F6FB5; --navy: #1B2A57; --orange: #F79A2E; --orange-dark: #D97F14; --green: #4F8F35; --green-dark: #3B7224;
+  --ink: #1A1A1A; --muted: #5A5F66; --panel: #F4F4F4; --line: #C4C4C4; --red: #B3261E;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--ink); font: 15px/1.5 "Segoe UI", system-ui, sans-serif; }
+button, textarea, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #5AA2F7; outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+header { background: var(--blue); color: #fff; padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: baseline; justify-content: space-between; }
+h1 { font-size: 21px; font-weight: 700; margin: 0; }
+.tabs { display: flex; gap: 6px; margin-right: auto; }
+.tabs label { cursor: pointer; padding: 4px 14px; border-radius: 4px; border: 1.5px solid rgb(255 255 255 / .55); }
+.tabs label:hover { background: rgb(255 255 255 / .15); }
+.tabs label:has(:checked) { background: #fff; color: var(--navy); font-weight: 600; border-color: #fff; }
+.tabs label:has(:focus-visible) { outline: 3px solid var(--orange); outline-offset: 2px; }
+.tabs input { position: absolute; opacity: 0; pointer-events: none; }
+body[data-mode=fiqa] .only-report, body[data-mode=report] .only-fiqa { display: none !important; }
+
+/* Thư viện tài liệu */
+.docs { border: 1.5px solid var(--line); border-radius: 6px; padding: 12px 14px; margin-bottom: 18px; }
+.docs.over { border: 2px dashed var(--orange); background: #FFF6EA; }
+.docs input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.docs label.plain { display: inline-block; }
+.docs input[type=file]:focus-visible + label { outline: 3px solid #5AA2F7; outline-offset: 2px; }
+.docs ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; max-height: 272px; overflow-y: auto; }
+.docs li { display: flex; align-items: center; gap: 4px 14px; border: 1.5px solid var(--line); border-radius: 4px; padding: 6px 12px 6px 10px; background: #fff; }
+.docs li:has(:checked) { border-color: var(--blue); background: #E6F0FA; }
+.docs li label { flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 10px; align-items: center; cursor: pointer; }
+.docs li input { accent-color: var(--blue); width: 16px; height: 16px; margin: 0; }
+.docs li b { font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.docs li small { color: var(--muted); font-size: 13px; line-height: 1.35; grid-column: 2; }
+.docs li .link { flex: none; }
+.docs li.wait { border-style: dashed; color: var(--muted); }
+.drop { border: 2px dashed var(--line); border-radius: 4px; padding: 18px; margin-top: 10px; text-align: center; }
+
+/* Đáp số và dòng trích dẫn */
+.figure { font-size: 34px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.formula { font-size: 17px; margin: 6px 0 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.cites { list-style: none; margin: 0; padding: 0; }
+.cites > li { padding: 12px 0; border-top: 1.5px solid #DDD; }
+.cites > li.used { border-left: 5px solid var(--orange); padding-left: 12px; }
+.cells { overflow-x: auto; }
+.cells table { width: auto; font-size: 15px; }
+.cells th, .cells td { padding: 2px 0 2px 26px; color: var(--ink); vertical-align: bottom; }
+.cells thead th { color: var(--muted); font-size: 13px; max-width: 150px; }
+.cells td:first-child, .cells th:first-child { padding-left: 0; padding-right: 0; color: var(--ink); max-width: 330px; }
+.cells td { white-space: nowrap; overflow-wrap: normal; }          /* không bẻ đôi con số; bảng rộng thì cuộn ngang */
+.cells td:first-child { white-space: normal; min-width: 130px; }
+@container (max-width: 600px) { .cells th, .cells td { padding-left: 14px; } }
+.tag { background: #FFE9CC; color: #6B3E00; font-weight: 600; border-radius: 3px; padding: 1px 8px; }
+.doc { margin-top: 26px; }
+.doc > h3 { font-size: 16px; font-weight: 700; margin: 0 0 10px; padding: 7px 14px; background: var(--navy); color: #fff; border-radius: 4px; overflow-wrap: anywhere; }
+.compare { margin: 14px 0 0; }
+.compare td, .compare th { padding: 6px 0; border-bottom: 1.5px solid #DDD; font-size: 15px; }
+.compare td:first-child { color: var(--ink); }
+.compare td:last-child { font-weight: 700; }
+
+/* Khung xem tài liệu, nằm cạnh phần hỏi đáp */
+.shell { display: flex; align-items: flex-start; }
+.content { flex: 1 1 0; min-width: 0; container-type: inline-size; }
+#grip { flex: none; width: 9px; align-self: stretch; cursor: col-resize; background: #E4E4E4; border: 0; padding: 0; touch-action: none; }
+#grip:hover, #grip:focus-visible { background: var(--blue); }
+#viewer { flex: none; width: clamp(360px, var(--viewer, 52vw), calc(100vw - 340px)); position: sticky; top: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; background: #fff; border-left: 1.5px solid var(--line); }
+.vhead, .vtools { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1.5px solid var(--line); }
+.vtools { flex-wrap: wrap; gap: 6px 16px; padding-block: 6px; background: var(--panel); }
+.vhead select { flex: 1 1 auto; min-width: 0; font-weight: 600; background: #fff; border: 1.5px solid var(--line); border-radius: 4px; padding: 5px 8px; text-overflow: ellipsis; }
+.vgroup { display: flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
+.vgroup input, .vb { background: #fff; border: 1.5px solid var(--line); border-radius: 4px; padding: 4px 9px; white-space: nowrap; }
+.vb:hover { border-color: var(--blue); }
+.vb.vclose { background: var(--navy); border-color: var(--navy); color: #fff; }
+.vgroup input[type=text] { width: 48px; text-align: right; }
+.vgroup output { min-width: 46px; text-align: center; }
+.vfind { flex: 1 1 250px; }
+.vfind input { flex: 1 1 auto; min-width: 90px; }
+.found { min-width: 44px; font-size: 13px; color: var(--muted); text-align: center; }
+.vscroll { flex: 1 1 auto; min-height: 0; overflow: auto; background: #D9DCE1; padding: 8px 0; position: relative; }
+.vpage { position: relative; margin: 0 auto 10px; background: #fff; box-shadow: 0 1px 4px rgb(0 0 0 / .3); overflow: hidden; }
+.vpage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vpaint { position: absolute; inset: 0; mix-blend-mode: multiply; pointer-events: none; }
+.vpaint i { position: absolute; border-radius: 2px; }
+.vpaint .cite { background: #FFEB66; box-shadow: 0 0 0 2px var(--orange); }
+.vpaint .mark { background: #FFE94A; }
+.vpaint .hit { background: #BFE0FF; }
+.vpaint .hit.on { background: #FFB45C; }
+.vnote { margin: 0; padding: 14px; text-align: center; color: var(--muted); }
+.vbar { position: absolute; z-index: 5; display: flex; background: var(--navy); border-radius: 5px; padding: 3px; box-shadow: 0 2px 8px rgb(0 0 0 / .35); }
+.vbar button { background: none; border: 0; color: #fff; padding: 5px 12px; border-radius: 3px; }
+.vbar button:hover { background: rgb(255 255 255 / .2); }
+.vmarks { border-bottom: 1.5px solid var(--line); padding: 10px 14px; max-height: 40%; overflow-y: auto; flex: none; }
+.vmarks ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.vmarks li { padding: 6px 0 6px 10px; border-left: 5px solid #FFE94A; margin-top: 6px; }
+.vmarks .meta { margin-top: 2px; }
+.vmarks .go { background: none; border: 0; padding: 0; text-align: left; }
+.vmarks .go:hover { color: var(--blue); }
+/* Lớp chữ trong suốt phủ lên hình trang để quét chọn được, rút từ pdf_viewer.css của PDF.js */
+.textLayer { position: absolute; inset: 0; overflow: clip; line-height: 1; text-align: initial; transform-origin: 0 0; text-size-adjust: none; forced-color-adjust: none; z-index: 0;
+  --min-font-size: 1; --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size)); --min-font-size-inv: calc(1 / var(--min-font-size)); }
+.textLayer :is(span, br) { color: transparent; position: absolute; white-space: pre; cursor: text; transform-origin: 0% 0%; user-select: text; -webkit-user-select: text; }
+.textLayer > :not(.markedContent), .textLayer .markedContent span:not(.markedContent) { z-index: 1; --font-height: 0; --scale-x: 1; --rotate: 0deg;
+  font-size: calc(var(--text-scale-factor) * var(--font-height)); transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv)); }
+.textLayer .markedContent { display: contents; }
+.textLayer ::selection { background: rgb(31 111 181 / .35); color: transparent; }
+.textLayer br::selection { background: transparent; }
+.textLayer .endOfContent { display: block; position: absolute; inset: 100% 0 0; z-index: 0; cursor: default; user-select: none; -webkit-user-select: none; }
+.textLayer:active .endOfContent { top: 0; }
+
+main { display: grid; grid-template-columns: 312px minmax(0, 1fr) 296px; gap: 20px; padding: 20px 24px 40px; max-width: 1560px; margin: 0 auto; align-items: start; }
+.side { display: grid; gap: 16px; }
+.frame { background: var(--panel); border: 1.5px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+h2 { font-size: 15px; font-weight: 600; margin: 0 0 8px; }
+
+/* Chọn model */
+.models { display: grid; gap: 6px; }
+.model { display: grid; grid-template-columns: auto 1fr auto; gap: 0 9px; align-items: center; background: #fff; border: 1.5px solid var(--line); border-radius: 4px; padding: 6px 10px; cursor: pointer; }
+.model:hover { border-color: var(--blue); }
+.model:has(:checked) { border-color: var(--blue); background: #E6F0FA; }
+.model:has(:focus-visible) { outline: 3px solid #5AA2F7; outline-offset: 2px; }
+.model input { accent-color: var(--blue); margin: 0; }
+.model b { font-weight: 600; display: block; line-height: 1.3; }
+.model small, .hint { color: var(--muted); font-size: 13px; line-height: 1.35; }
+.model small { display: block; }
+.num { font-variant-numeric: tabular-nums; }
+.hint { margin: 8px 0 0; }
+
+/* Thông số */
+.param { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 8px; margin-top: 10px; }
+.param:first-of-type { margin-top: 0; }
+.param input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--blue); margin: 2px 0; }
+.param output { font-weight: 600; font-variant-numeric: tabular-nums; }
+.param select { background: #fff; border: 1.5px solid var(--line); border-radius: 4px; padding: 3px 6px; }
+.param.off { opacity: .5; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+td, th { padding: 3px 0; text-align: right; font-weight: 400; font-variant-numeric: tabular-nums; }
+td:first-child, th:first-child { text-align: left; color: var(--muted); padding-right: 10px; }
+td { overflow-wrap: anywhere; }
+thead th { color: var(--muted); }
+table + table { margin-top: 8px; border-top: 1.5px solid var(--line); }
+
+/* Câu hỏi */
+form label { font-weight: 600; display: block; margin-bottom: 6px; }
+textarea { width: 100%; min-height: 76px; resize: vertical; border: 1.5px solid var(--navy); border-radius: 4px; padding: 10px 12px; font-size: 17px; line-height: 1.4; display: block; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
+.primary { background: var(--orange); border: 1.5px solid var(--orange-dark); border-radius: 4px; font-weight: 700; padding: 8px 28px; }
+.primary:hover { background: #FFAE4F; }
+.primary:disabled { opacity: .6; cursor: progress; }
+.plain { background: #fff; border: 1.5px solid var(--line); border-radius: 4px; padding: 8px 14px; }
+.plain:hover { border-color: var(--blue); }
+.error { color: var(--red); font-weight: 600; margin: 12px 0 0; white-space: pre-line; }
+
+/* Dòng xử lý: cùng cách đọc màu với các sơ đồ trong docs/ */
+.flow { display: flex; align-items: stretch; margin: 20px 0; }
+.step { flex: 1 1 0; min-width: 0; background: var(--blue); color: #fff; border-radius: 4px; padding: 7px 10px; text-align: center; line-height: 1.35; }
+.step b { display: block; font-weight: 600; }
+.step span { font-size: 13px; }
+.step.key { background: var(--orange); color: var(--ink); }
+.step.out { background: var(--green-dark); }
+.arrow { flex: 0 0 34px; align-self: center; height: 2.5px; background: var(--navy); position: relative; margin: 0 8px 0 4px; }
+.arrow::after { content: ""; position: absolute; right: -6px; top: -4.75px; border-left: 10px solid var(--navy); border-block: 6px solid transparent; }
+
+/* Câu trả lời */
+.asked { font-size: 20px; font-weight: 600; line-height: 1.35; margin: 0 0 4px; overflow-wrap: anywhere; }
+.answer { border: 2px solid var(--green); border-radius: 6px; margin: 14px 0 22px; overflow: hidden; }
+.answer h2 { background: var(--green-dark); color: #fff; margin: 0; padding: 6px 16px; }
+.answer h2 small { font-weight: 400; font-size: 13px; margin-left: 6px; }
+.answer .body { padding: 12px 16px 14px; }
+.text { margin: 0; overflow-wrap: anywhere; white-space: pre-line; max-width: 78ch; }
+.answer .text { font-size: 16px; }
+.clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.answer .clamp { -webkit-line-clamp: 9; }
+.meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: center; margin-top: 8px; }
+.ok { background: #E3F0DC; color: #2C5A19; font-weight: 600; border-radius: 3px; padding: 1px 8px; }
+.link { background: none; border: 0; padding: 0; color: var(--blue); text-decoration: underline; font-size: 13px; }
+.others { list-style: none; margin: 0; padding: 0; }
+.others li { display: grid; grid-template-columns: 30px minmax(0, 1fr); padding: 12px 0; border-top: 1.5px solid #DDD; }
+.others .rank { font-weight: 700; color: var(--blue); font-variant-numeric: tabular-nums; }
+.samples { display: grid; gap: 8px; justify-items: start; }
+.samples button { text-align: left; }
+.empty { margin-top: 28px; }
+.busy { opacity: .45; }
+
+/* Lịch sử */
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.history { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: calc(100vh - 170px); overflow-y: auto; }
+.history li { background: #fff; border: 1.5px solid var(--line); border-radius: 4px; }
+.history li.on { border-color: var(--blue); background: #E6F0FA; }
+.open { display: block; width: 100%; background: none; border: 0; text-align: left; padding: 8px 10px 4px; }
+.open b { font-weight: 600; line-height: 1.35; -webkit-line-clamp: 2; }
+.open span { color: var(--muted); font-size: 13px; line-height: 1.35; margin-top: 3px; -webkit-line-clamp: 2; }
+.open:hover b { color: var(--blue); }
+.foot { display: flex; justify-content: space-between; align-items: end; gap: 12px; line-height: 1.35; color: var(--muted); font-size: 12.5px; padding: 0 10px 7px; }
+
+@container (max-width: 1130px) {
+  main { grid-template-columns: 296px minmax(0, 1fr); }
+  .side.right { grid-column: 1 / -1; }
+  .history { max-height: 420px; }
+}
+@container (max-width: 760px) {
+  main { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+  .center { order: -1; }
+}
+@container (max-width: 560px) {
+  .flow { flex-direction: column; align-items: stretch; }
+  .arrow { flex: 0 0 18px; width: 2.5px; height: auto; margin: 2px 0 8px; }
+  .arrow::after { right: -4.75px; top: auto; bottom: -6px; border-block: 0; border-inline: 6px solid transparent; border-top: 10px solid var(--navy); }
+}
+@media (max-width: 760px) { header { padding: 10px 16px; } .docs li { flex-wrap: wrap; } .docs li label { flex-basis: 100%; } }
+@media (max-width: 900px) {      /* màn hình hẹp: khung xem phủ kín */
+  #grip { display: none; }
+  #viewer { position: fixed; inset: 0; width: auto; height: auto; z-index: 10; border: 0; }
+  body.viewing { overflow: hidden; }
+}
+</style>
+</head>
+<body data-mode="report">
+<header><h1>Hỏi đáp tài chính</h1>
+  <div class="tabs" role="radiogroup" aria-label="Nguồn trả lời">
+    <label><input type="radio" name="mode" value="report" checked>Báo cáo PDF</label>
+    <label><input type="radio" name="mode" value="fiqa">FiQA</label></div>
+  <div id="status">Đang kết nối…</div></header>
+<div class="shell"><div class="content"><main>
+  <div class="side">
+    <section class="frame only-fiqa"><h2 id="models-title">Model</h2>
+      <div class="models" id="models" role="radiogroup" aria-labelledby="models-title"></div>
+      <p class="hint">Số bên phải là nDCG@10 trên valid, càng cao càng tốt.</p></section>
+    <section class="frame only-report"><h2 id="finders-title">1. Model tìm dòng</h2>
+      <div class="models" id="finders" role="radiogroup" aria-labelledby="finders-title"></div>
+      <p class="hint">Số bên phải là Recall@3 trên FinQA valid: tỉ lệ dòng cần thiết nằm trong 3 dòng đầu.</p></section>
+    <section class="frame only-report"><h2 id="calculators-title">2. Model tính đáp số</h2>
+      <div class="models" id="calculators" role="radiogroup" aria-labelledby="calculators-title"></div>
+      <p class="hint">Số bên phải là tỉ lệ đáp số đúng trên FinQA valid.</p></section>
+    <section class="frame only-report"><h2>Thông số khi hỏi</h2>
+      <div class="param"><label for="r-candidates">Số dòng BM25 lọc ra</label><output id="r-candidates-out"></output>
+        <input type="range" id="r-candidates" min="50" max="500" step="50" value="200"></div>
+      <div class="param"><label for="r-facts">Số dòng đưa vào tính</label><output id="r-facts-out"></output>
+        <input type="range" id="r-facts" min="1" max="10" value="3"></div>
+      <div class="param"><label for="r-top_k">Số dòng hiển thị</label><output id="r-top_k-out"></output>
+        <input type="range" id="r-top_k" min="1" max="10" value="5"></div></section>
+    <section class="frame only-fiqa"><h2>Thông số khi hỏi</h2>
+      <div class="param"><label for="candidates">Số đoạn BM25 lấy ra</label><output id="candidates-out"></output>
+        <input type="range" id="candidates" min="10" max="200" step="10" value="50"></div>
+      <div class="param"><label for="top_k">Số câu trả lời hiển thị</label><output id="top_k-out"></output>
+        <input type="range" id="top_k" min="1" max="10" value="5"></div>
+      <div class="param" id="max_len-row"><label for="max_len">Số token model đọc</label>
+        <select id="max_len"><option>64</option><option>128</option><option selected>256</option><option>384</option><option>512</option></select></div></section>
+    <section class="frame"><h2>Chi tiết model</h2><div id="details"></div></section>
+  </div>
+
+  <div class="center">
+    <section class="docs only-report" id="docs" aria-label="Tài liệu"></section>
+    <form id="form">
+      <label for="question">Câu hỏi (tiếng Anh)</label>
+      <textarea id="question" maxlength="500"></textarea>
+      <div class="row"><button class="primary" id="ask">Hỏi</button>
+        <button type="button" class="plain only-fiqa" id="sample">Lấy câu hỏi mẫu</button></div>
+      <p class="hint only-report" id="target"></p>
+      <p class="error" id="error" role="alert" hidden></p>
+    </form>
+    <div id="result" aria-live="polite"></div>
+  </div>
+
+  <div class="side right">
+    <section class="frame"><div class="head"><h2>Lịch sử hỏi đáp</h2><button class="link" id="clear" hidden>Xoá tất cả</button></div>
+      <p class="hint" id="no-history" hidden>Câu hỏi và câu trả lời sẽ được lưu ở đây, chỉ trình duyệt này xem được.</p>
+      <ol class="history" id="history"></ol></section>
+  </div>
+</main></div>
+<button type="button" id="grip" role="separator" aria-orientation="vertical" aria-label="Kéo để đổi độ rộng khung xem" hidden></button>
+<aside id="viewer" aria-label="Khung xem tài liệu" hidden></aside></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const nf = (x, d) => x.toLocaleString("vi-VN", {minimumFractionDigits: d, maximumFractionDigits: d});
+const REPORT_HINTS = ["What was the total net sales in 2023?", "What was the percentage change in total net sales from 2022 to 2023?",
+  "What was the net income in 2022?"];
+let state, current = null, shownModel = null;
+const views = {report: null, fiqa: null};          // kết quả đang mở ở từng chế độ
+const mode = () => document.body.dataset.mode;
+
+/** Tạo phần tử. Chữ luôn đi qua text node nên nội dung dữ liệu không thể chèn HTML. */
+function el(tag, props = {}, ...kids) {
+  const e = Object.assign(document.createElement(tag), props);
+  e.append(...kids.flat().filter(k => k != null && k !== false));
+  return e;
+}
+
+async function api(path, method = "GET", body, headers = {"Content-Type": "application/json"}) {
+  let res;
+  try {
+    res = await fetch(path, {method, headers, body: body instanceof Blob ? body : body && JSON.stringify(body)});
+  } catch { throw new Error("Không kết nối được với máy chủ. Hãy thử lại sau ít phút."); }
+  const data = await res.json().catch(() => ({error: "Máy chủ không phản hồi đúng. Hãy thử lại sau ít phút."}));
+  if (!res.ok) throw Object.assign(new Error(data.error), {missing: data.missing});
+  return data;
+}
+
+function showError(e) { $("error").textContent = e ? e.message : ""; $("error").hidden = !e; }
+const guard = fn => async (...a) => { try { showError(null); return await fn(...a); } catch (e) { showError(e); } };
+
+// ---------- chọn model ----------
+
+const picked = group => state[group].find(m => m.id === document.querySelector(`[name=${group}]:checked`)?.value);
+const headline = m => m.scores.valid && Object.values(m.scores.valid)[0];
+
+function renderModels(group, extra = []) {
+  $(group).replaceChildren(...[...state[group], ...extra].map((m, i) => el("label", {className: "model"},
+    el("input", {type: "radio", name: group, value: m.id, checked: i === 0, onchange: () => renderDetails(m)}),
+    el("span", {}, el("b", {}, m.name), el("small", {}, m.note)),
+    el("span", {className: "num"}, m.scores && headline(m) != null ? nf(headline(m), 3) : ""))));
+}
+
+function renderDetails(m) {
+  shownModel = m;
+  const t = m.train;
+  const rows = t ? [["Model gốc", t.base], ["Epoch giữ lại", `${t.best_epoch} trong ${t.epochs}`], ["Learning rate", t.lr],
+    ["Batch size", t.batch_size], ["Token tối đa khi train", t.max_len], ["Đoạn sai cho mỗi đoạn đúng", t.neg_per_pos],
+    ["Số dòng đọc khi train", t.top_facts], ["Thời gian train", `${nf(t.minutes, 1)} phút`], ["Run", m.id]].filter(r => r[1] != null)
+    : [["Cách dùng", m.note]];
+  const names = Object.keys(m.scores?.valid ?? m.scores?.test ?? {});
+  const score = (s, k) => m.scores[s] ? nf(m.scores[s][k], 3) : "–";
+  $("details").replaceChildren(
+    el("table", {}, el("tbody", {}, [["Model", m.name], ...rows].map(([k, v]) => el("tr", {}, el("td", {}, k), el("td", {}, String(v)))))),
+    names.length ? el("table", {}, el("thead", {}, el("tr", {}, ["Điểm", "Valid", "Test"].map(h => el("th", {}, h)))),
+      el("tbody", {}, names.map(k => el("tr", {}, el("td", {}, k), el("td", {}, score("valid", k)), el("td", {}, score("test", k)))))) : "");
+  const off = picked("models")?.id === "bm25";
+  $("max_len").disabled = off;
+  $("max_len-row").classList.toggle("off", off);
+}
+
+const SLIDERS = ["candidates", "top_k", "r-candidates", "r-facts", "r-top_k"];
+function syncOutputs() { for (const k of SLIDERS) $(k + "-out").textContent = $(k).value; }
+
+// ---------- thư viện tài liệu: file, danh sách và vết bôi vàng đều nằm trong trình duyệt này ----------
+
+const store = {
+  mem: {docs: new Map(), files: new Map(), marks: new Map()},      // dùng khi trình duyệt không cho lưu (cửa sổ ẩn danh)
+  db: null, saved: true,
+  async open() {
+    try {
+      this.db = await new Promise((ok, bad) => {
+        const r = indexedDB.open("finqa", 1);
+        r.onupgradeneeded = () => { for (const s of ["docs", "files", "marks"]) r.result.createObjectStore(s); };
+        r.onsuccess = () => ok(r.result); r.onerror = () => bad(r.error); r.onblocked = () => bad(new Error("bị chặn"));
+      });
+    } catch { this.saved = false; }
+  },
+  run(name, write, fn) {
+    if (!this.db) return Promise.resolve(fn({get: k => this.mem[name].get(k), getAll: () => [...this.mem[name].values()], put: (v, k) => this.mem[name].set(k, v), delete: k => this.mem[name].delete(k)}));
+    return new Promise((ok, bad) => {
+      const t = this.db.transaction(name, write ? "readwrite" : "readonly"), r = fn(t.objectStore(name));
+      t.oncomplete = () => ok(r.result); t.onerror = t.onabort = () => bad(t.error);
+    });
+  },
+  get(name, k) { return this.run(name, false, s => s.get(k)); },
+  all(name) { return this.run(name, false, s => s.getAll()); },
+  put(name, k, v) { return this.run(name, true, s => s.put(v, k)); },
+  del(name, k) { return this.run(name, true, s => s.delete(k)); },
+};
+
+let library = [], waiting = [];                                    // waiting: tên các file đang đọc
+const chosen = () => library.filter(d => d.chosen);
+const size = n => n >= 1048576 ? `${nf(n / 1048576, 1)} MB` : `${nf(Math.max(1, n / 1024), 0)} KB`;
+
+/** Gửi tài liệu cho máy chủ đọc. Gọi lại được: máy chủ chỉ giữ chữ đã tách trong một thời gian ngắn. */
+async function send(name, file, sample) {
+  return sample ? api("/api/report/sample", "POST", {key: sample})
+    : api("/api/report", "POST", file, {"Content-Type": "application/pdf", "X-Filename": encodeURIComponent(name)});
+}
+
+async function choose(d, on) {
+  if (on && chosen().length >= state.max_asked) { renderDocs(); throw new Error(`Mỗi câu hỏi chỉ đọc được tối đa ${state.max_asked} tài liệu. Hãy bỏ chọn bớt.`); }
+  d.chosen = on;
+  await store.put("docs", d.key, d);
+  renderDocs(); if (!views.report) renderView();
+}
+
+async function addDoc(name, file, sample) {
+  if (!sample) {
+    if (!/\.pdf$/i.test(name)) throw new Error("chỉ nhận file PDF.");
+    if (file.size > state.max_mb * 1048576) throw new Error(`file lớn quá ${state.max_mb} MB.`);
+  }
+  const info = await send(name, file, sample);
+  const old = library.find(d => d.key === info.key);
+  const doc = old ?? {key: info.key, name: sample ? info.name : name, size: file?.size ?? info.size, added: Date.now(), sample: info.sample,
+    n_pages: info.n_pages, n_lines: info.n_lines, n_rows: info.n_rows};
+  doc.sample ??= info.sample;
+  doc.chosen = doc.chosen || chosen().length < state.max_asked;
+  try {
+    if (!sample) await store.put("files", doc.key, file);
+    await store.put("docs", doc.key, doc);
+  } catch { throw new Error("trình duyệt hết chỗ lưu. Hãy xoá bớt tài liệu cũ."); }
+  if (!old) library.unshift(doc);
+}
+
+const addFiles = guard(async files => {
+  const bad = [];
+  waiting = files.map(f => f.name);
+  for (const f of files) {
+    renderDocs();
+    try { await addDoc(f.name, f.file, f.sample); } catch (e) { bad.push(`${f.name}: ${e.message}`); }
+    waiting.shift();
+  }
+  renderDocs(); viewer?.refreshPicker();
+  views.report = null; current = null; renderView(); markCurrent();
+  if (bad.length) throw new Error(bad.join("\n"));
+  $("question").focus();
+});
+const pickFiles = list => list.length && addFiles([...list].map(file => ({name: file.name, file})));
+
+async function removeDoc(d) {
+  library = library.filter(x => x !== d);
+  if (viewer?.doc?.key === d.key) viewer.close();
+  renderDocs(); viewer?.refreshPicker(); if (!views.report) renderView();
+  await Promise.all([store.del("docs", d.key), store.del("files", d.key), store.del("marks", d.key), api("/api/report/" + d.key, "DELETE")]);
+}
+
+/** Nút bấm hai lần mới làm, thay cho hộp thoại xác nhận. */
+function twice(button, sure, fn) {
+  const label = button.textContent; let timer;
+  button.onclick = guard(async () => {
+    clearTimeout(timer);
+    if (button.dataset.sure) { delete button.dataset.sure; button.textContent = label; return fn(); }
+    button.dataset.sure = "1"; button.textContent = sure;
+    timer = setTimeout(() => { delete button.dataset.sure; button.textContent = label; }, 4000);
+  });
+  return button;
+}
+
+function renderDocs() {
+  const input = el("input", {type: "file", id: "pdf", accept: "application/pdf,.pdf", multiple: true, onchange: () => pickFiles(input.files)});
+  const add = [input, el("label", {htmlFor: "pdf", className: "plain", style: "cursor:pointer"}, "Thêm tài liệu")];
+  const samples = state.samples.filter(s => !library.some(d => d.sample === s.key)).map(s => el("button", {type: "button", className: "plain", disabled: !!waiting.length,
+    onclick: () => addFiles([{name: s.name, sample: s.key}])}, s.name));
+  const rows = library.map(d => el("li", {},
+    el("label", {}, el("input", {type: "checkbox", checked: !!d.chosen, onchange: guard(e => choose(d, e.target.checked))}), el("b", {}, d.name),
+      el("small", {}, `${nf(d.n_pages, 0)} trang, ${nf(d.n_rows, 0)} dòng bảng, ${size(d.size)}, thêm ${new Date(d.added).toLocaleDateString("vi-VN")}`)),
+    el("button", {type: "button", className: "link", ariaLabel: `Mở ${d.name}`, onclick: guard(e => openDoc(d.key, null, e.currentTarget))}, "Mở"),
+    twice(el("button", {type: "button", className: "link", ariaLabel: `Xoá ${d.name} khỏi trình duyệt`}, "Xoá"), "Bấm lần nữa để xoá", () => removeDoc(d))));
+  $("docs").replaceChildren(
+    el("div", {className: "head", style: "align-items:center"}, el("h2", {style: "margin:0"}, "Tài liệu của bạn"), library.length ? el("div", {}, add) : ""),
+    rows.length || waiting.length ? el("ul", {}, waiting.map((n, i) => el("li", {className: "wait"}, i ? `Đang chờ: ${n}` : `Đang đọc: ${n}…`)), rows)
+      : el("div", {className: "drop"}, el("b", {}, "Thả file báo cáo PDF tiếng Anh vào đây"), el("div", {className: "row", style: "justify-content:center"}, add)),
+    samples.length ? el("div", {className: "row"}, el("span", {className: "hint", style: "margin:0"}, "Báo cáo mẫu:"), samples) : "",
+    el("p", {className: "hint"}, (store.saved ? "File và chỗ bôi vàng lưu ngay trong trình duyệt này. " : "Trình duyệt không cho lưu, nên đóng trang là mất danh sách này. ")
+      + `Máy chủ chỉ giữ phần chữ đã tách, tự xoá sau 2 giờ không dùng. Tối đa ${state.max_mb} MB và 500 trang mỗi file; bản quét ảnh thì chưa đọc được. Đừng gửi tài liệu mật.`));
+  const names = chosen().map(d => d.name);
+  $("target").textContent = names.length ? `Hỏi trên ${names.length > 1 ? names.length + " tài liệu: " : ""}${names.join("; ")}` : library.length ? "Chưa chọn tài liệu nào. Tích vào tài liệu bạn muốn hỏi." : "";
+}
+
+for (const [ev, over] of [["dragover", true], ["dragleave", false], ["drop", false]])
+  $("docs").addEventListener(ev, e => { e.preventDefault(); $("docs").classList.toggle("over", over); if (ev === "drop") pickFiles(e.dataTransfer.files); });
+
+// ---------- khung xem ----------
+
+let viewer = null, copyText = null, place = null;                  // place: chỗ vừa bấm, để khỏi trôi mất khi cột bên trái đổi độ rộng
+
+/** Đổi bố cục mà giữ nguyên chỗ đang đọc trên màn hình. */
+function keepPlace(change) {
+  const at = place?.isConnected ? place : null, y = at?.getBoundingClientRect().top;
+  change();
+  if (at) scrollBy(0, at.getBoundingClientRect().top - Math.min(innerHeight * 0.8, Math.max(60, y)));
+}
+
+const viewerModule = () => import(`/static/demo_viewer.js?v=${state.viewer}`);
+
+const openDoc = async (key, target, from) => {
+  const d = library.find(x => x.key === key);
+  if (!d) throw new Error("Tài liệu này không còn trong trình duyệt. Hãy thêm lại file để xem.");
+  let file = await store.get("files", key);
+  if (!file && d.sample) {
+    const res = await fetch(`/api/report/sample/${d.sample}.pdf`);
+    if (!res.ok) throw new Error("Không tải được báo cáo mẫu. Hãy thử lại.");
+    file = await res.blob();
+    await store.put("files", key, file).catch(() => {});
+  }
+  if (!file) throw new Error("Trình duyệt đã xoá file này để lấy chỗ. Hãy thêm lại file.");
+  if (!viewer) {
+    const m = await viewerModule().catch(() => { throw new Error("Không tải được khung xem tài liệu. Hãy tải lại trang."); });
+    copyText = m.copyText;
+    viewer = new m.Viewer($("viewer"), {docs: () => library, onPick: guard(k => openDoc(k)), loadMarks: async k => (await store.get("marks", k)) ?? [], saveMarks: (k, v) => store.put("marks", k, v),
+      onClose: () => { keepPlace(() => { document.body.classList.remove("viewing"); $("grip").hidden = true; }); place?.focus({preventScroll: true}); }});
+  }
+  place = from ?? place;
+  keepPlace(() => { document.body.classList.add("viewing"); $("grip").hidden = false; $("viewer").hidden = false; });
+  viewer.scroller.focus({preventScroll: true});
+  await viewer.open(d, file, target);
+};
+
+const setWidth = px => { const w = Math.round(px / innerWidth * 100); document.body.style.setProperty("--viewer", w + "vw"); try { localStorage.viewer = w; } catch {} };
+$("grip").onpointerdown = e => { e.preventDefault(); $("grip").setPointerCapture(e.pointerId); $("grip").onpointermove = m => setWidth(innerWidth - m.clientX); };
+$("grip").onpointerup = $("grip").onpointercancel = () => { $("grip").onpointermove = null; };
+$("grip").onkeydown = e => { const d = {ArrowLeft: 40, ArrowRight: -40}[e.key]; if (d) setWidth($("viewer").offsetWidth + d); };
+try { if (+localStorage.viewer) document.body.style.setProperty("--viewer", +localStorage.viewer + "vw"); } catch {}
+
+// ---------- kết quả ----------
+
+const step = (cls, a, b) => el("div", {className: "step " + cls}, el("b", {}, a), el("span", {}, b));
+const flow = steps => el("div", {className: "flow"}, steps.filter(Boolean).flatMap((s, i) => i ? [el("div", {className: "arrow"}), s] : [s]));
+
+/** Đoạn văn cắt bớt, chỉ có nút "Xem hết" khi thật sự bị cắt. */
+function passage(text) {
+  const p = el("p", {className: "text clamp"}, text);
+  const more = el("button", {type: "button", className: "link", hidden: true, onclick: () => {
+    more.textContent = p.classList.toggle("clamp") ? "Xem hết" : "Thu gọn"; }}, "Xem hết");
+  requestAnimationFrame(() => { more.hidden = p.scrollHeight <= p.clientHeight + 1; });
+  return [p, more];
+}
+
+function meta(r, reranked, more) {
+  return el("div", {className: "meta"}, r.correct && el("span", {className: "ok"}, "Đáp án đúng theo FiQA"),
+    el("span", {}, `Điểm ${nf(r.score, 2)}`), reranked && el("span", {}, `BM25 xếp thứ ${r.bm25_rank}`), more);
+}
+
+function knownText(k, reranked, n) {
+  if (!k) return null;
+  const src = `Câu này có trong tập ${k.split} của FiQA, với ${k.n_correct} đáp án đúng. `;
+  if (k.rank == null) return src + `Không đáp án nào nằm trong ${n} đoạn BM25 lấy ra, nên model không thể tìm thấy.`;
+  return src + `Đáp án đúng đầu tiên ở vị trí ${k.rank}` + (reranked ? `; nếu chỉ dùng BM25 thì ở vị trí ${k.bm25_rank}.` : ".");
+}
+
+function fiqaView(e) {
+  const reranked = e.ms.rerank != null, [top, ...rest] = e.results;
+  const [p, more] = passage(top.text), known = knownText(e.known, reranked, e.n_candidates);
+  return [
+    flow([step("", "BM25 tìm theo từ khoá", `${e.n_candidates} đoạn, ${nf(e.ms.bm25, 0)} ms`),
+      reranked && step("key", `${e.model.name} chấm lại`, `đọc ${e.params.max_len} token, ${nf(e.ms.rerank, 0)} ms`),
+      step("out", "Câu trả lời", `${e.results.length} đoạn điểm cao nhất`)]),
+    el("p", {className: "asked"}, e.question),
+    el("p", {className: "hint", style: "margin:0"}, `${e.model.name}, ${e.model.note}`),
+    el("section", {className: "answer"}, el("h2", {}, "Câu trả lời ", el("small", {}, "trích nguyên văn từ FiQA")), el("div", {className: "body"}, p, meta(top, reranked, more))),
+    known ? el("p", {}, known) : "",
+    rest.length ? el("section", {}, el("h2", {}, "Các đoạn xếp sau"), el("ol", {className: "others"}, rest.map((r, i) => {
+      const [q, m] = passage(r.text);
+      return el("li", {}, el("span", {className: "rank"}, String(i + 2)), el("div", {}, q, meta(r, reranked, m)));
+    }))) : ""];
+}
+
+/** Số trong báo cáo viết theo kiểu Mỹ (383,285.5) để đối chiếu được với bản gốc. */
+const us = x => x.toLocaleString("en-US", {maximumFractionDigits: Math.abs(x) >= 100 ? 2 : 5});
+const figure = r => r.answer === "yes" ? "Có" : r.answer === "no" ? "Không" : r.percent ? `${(r.answer * 100).toLocaleString("en-US", {maximumFractionDigits: 2})}%` : us(r.answer);
+const formula = s => s.replace(/(?<![\w.])\d{4,}(?:\.\d+)?(?![\w%])/g, n => +n >= 1900 && +n <= 2100 && n.length === 4 ? n : (+n).toLocaleString("en-US", {maximumFractionDigits: 5}));
+
+async function copy(text, button) { copyText ??= (await viewerModule()).copyText; return copyText(text, button); }
+const copyButton = (text, label = "Chép") => { const b = el("button", {type: "button", className: "link", onclick: guard(() => copy(text(), b))}, label); return b; };
+
+function cite(d, r) {
+  const [name, ...cells] = r.table ? r.raw.split("  |  ") : [];
+  const body = r.table
+    ? el("div", {className: "cells"}, el("table", {}, r.header.some(Boolean) ? el("thead", {}, el("tr", {}, ["", ...r.header].map(h => el("th", {}, h)))) : "",
+        el("tbody", {}, el("tr", {}, [name, ...cells].map(c => el("td", {}, c))))))
+    : el("p", {className: "text"}, r.raw);
+  const plain = () => (r.table ? `${name}: ${cells.map((c, i) => (r.header[i] ? r.header[i] + " " : "") + c).join("; ")}${r.unit ? ` (${r.unit})` : ""}` : r.raw) + ` [${d.name}, trang ${r.page}]`;
+  return el("li", {className: r.used ? "used" : ""}, body, el("div", {className: "meta"}, r.used && el("span", {className: "tag"}, "Dùng để tính"),
+    r.unit && el("span", {}, r.unit), r.score != null && el("span", {}, `Điểm ${nf(r.score, 2)}, BM25 xếp thứ ${r.bm25_rank}`),
+    el("button", {type: "button", className: "link", onclick: guard(e => openDoc(d.key, {page: r.page, box: r.box}, e.currentTarget))}, `Mở trang ${r.page}`), copyButton(plain)));
+}
+
+function answerBox(d, calculator) {
+  const r = d.result, direct = r && !/[+−×÷^>]| của dòng /.test(r.formula);
+  if (!r) return calculator && d.results.length ? el("p", {}, "Model không tính được đáp số từ các dòng này. Hãy xem các dòng tìm được bên dưới.") : "";
+  return el("section", {className: "answer"}, el("h2", {}, "Đáp số"), el("div", {className: "body"},
+    el("div", {className: "figure"}, figure(r)),
+    el("p", {className: "formula"}, direct ? "Lấy thẳng từ dòng được đánh dấu bên dưới" : `= ${formula(r.formula)}`),
+    el("div", {className: "meta"}, el("span", {}, "Model có thể chọn nhầm số. Hãy đối chiếu với dòng được đánh dấu và đơn vị của bảng."),
+      copyButton(() => `${figure(r)}${direct ? "" : ` = ${formula(r.formula)}`} [${d.name}]`))));
+}
+
+function docView(d, calculator) {
+  return [answerBox(d, calculator), d.results.length
+    ? el("section", {}, el("h2", {}, "Dòng trích dẫn"), el("ol", {className: "cites"}, [...d.results].sort((a, b) => b.used - a.used).map(x => cite(d, x))))
+    : el("p", {}, "Không dòng nào trong tài liệu này khớp với câu hỏi.")];
+}
+
+function reportView(e) {
+  const many = e.docs.length > 1, sum = f => e.docs.reduce((s, d) => s + (f(d) ?? 0), 0), solved = e.docs.some(d => d.result);
+  return [
+    flow([step("", "BM25 lọc theo từ khoá", `${nf(sum(d => d.n_candidates), 0)} trong ${nf(sum(d => d.n_lines), 0)} dòng`),
+      e.model.id !== "bm25" && step("key", `${e.model.name} tìm dòng`, `${nf(sum(d => d.ms.find), 0)} ms`),
+      e.calculator && step("key", `${e.calculator.name} tính`, `đọc ${e.params.facts} dòng, ${nf(sum(d => d.ms.calc), 0)} ms`),
+      step("out", solved ? "Đáp số" : "Dòng tìm được", many ? `riêng cho ${e.docs.length} tài liệu` : solved ? "kèm dòng trích dẫn" : `${e.docs[0].results.length} dòng`)]),
+    el("p", {className: "asked"}, e.question),
+    many && solved ? el("table", {className: "compare"}, el("thead", {}, el("tr", {}, ["Tài liệu", "Đáp số"].map(h => el("th", {}, h)))),
+      el("tbody", {}, e.docs.map(d => el("tr", {}, el("td", {}, d.name), el("td", {}, d.result ? figure(d.result) : "–"))))) : "",
+    ...(many ? e.docs.map(d => el("section", {className: "doc"}, el("h3", {}, d.name), docView(d, e.calculator)))
+      : [el("p", {className: "hint", style: "margin:0 0 14px"}, e.docs[0].name), ...docView(e.docs[0], e.calculator)])];
+}
+
+function emptyView() {
+  const ask1 = q => el("button", {type: "button", className: "plain", onclick: () => { $("question").value = q; ask(); }}, q);
+  if (mode() === "fiqa") return [el("div", {className: "empty"}, el("h2", {}, "Thử một câu trong tập test của FiQA"),
+    el("div", {className: "samples"}, state.questions.map(ask1)),
+    el("p", {className: "hint"}, "Với các câu này, demo biết trước đáp án đúng nên sẽ chỉ ra model tìm trúng hay không."))];
+  return chosen().length ? [el("div", {className: "empty"}, el("h2", {}, "Ví dụ câu hỏi"), el("div", {className: "samples"}, REPORT_HINTS.map(ask1)))] : [];
+}
+
+function renderView() {
+  const e = views[mode()];
+  $("result").replaceChildren(...(e ? (mode() === "report" ? reportView : fiqaView)(e) : emptyView()));
+}
+
+function show(e) { views[e.mode ?? "fiqa"] = e; current = e.id; renderView(); markCurrent(); }
+
+function setMode(m) {
+  document.body.dataset.mode = m;
+  document.querySelector(`[name=mode][value=${m}]`).checked = true;
+  $("question").placeholder = m === "report" ? "What was the percentage change in total net sales from 2022 to 2023?" : "Should I pay off my student loan or invest?";
+  renderDetails(picked(m === "report" ? "finders" : "models"));
+  current = views[m]?.id ?? null;
+  renderView(); markCurrent();
+}
+
+// ---------- lịch sử ----------
+
+const markCurrent = () => document.querySelectorAll("#history li").forEach(li => li.classList.toggle("on", li.dataset.id === current));
+
+function when(iso) {
+  const d = new Date(iso), t = d.toLocaleTimeString("vi-VN", {hour: "2-digit", minute: "2-digit"});
+  return d.toDateString() === new Date().toDateString() ? t : `${t} ${d.toLocaleDateString("vi-VN", {day: "2-digit", month: "2-digit"})}`;
+}
+
+async function loadHistory() {
+  const rows = await api("/api/history");
+  $("clear").hidden = !rows.length;
+  $("no-history").hidden = !!rows.length;
+  $("history").replaceChildren(...rows.map(h => {
+    const li = el("li", {}, el("button", {className: "open", onclick: guard(() => openHistory(h.id))},
+        el("b", {className: "clamp"}, h.question), el("span", {className: "clamp"}, h.docs ? h.docs.map(d => d.result ? `Đáp số: ${figure(d.result)}` : d.line).join("; ") : h.answer)),
+      el("div", {className: "foot"}, el("span", {}, `${when(h.time)}, ${h.docs ? h.docs.map(d => d.name).join("; ") : `FiQA, ${h.model.name}, ${h.model.note}`}`),
+        el("button", {className: "link", ariaLabel: `Xoá câu hỏi: ${h.question}`, onclick: guard(async () => {
+          await api("/api/history/" + h.id, "DELETE"); await loadHistory(); })}, "Xoá")));
+    li.dataset.id = h.id;
+    return li;
+  }));
+  markCurrent();
+}
+
+/** Mở lại câu cũ: hiện đúng kết quả đã lưu và đưa các lựa chọn về như lúc hỏi. */
+async function openHistory(id) {
+  const e = await api("/api/history/" + id), m = e.mode ?? "fiqa";
+  const check = (group, value) => { const r = [...document.querySelectorAll(`[name=${group}]`)].find(r => r.value === value); if (r) r.checked = true; };
+  $("question").value = e.question;
+  for (const [k, v] of Object.entries(e.params)) $((m === "report" ? "r-" : "") + k).value = v;
+  if (m === "report") {
+    check("finders", e.model.id); check("calculators", e.calculator?.id ?? "none");
+    const keys = e.docs.map(d => d.key);
+    if (library.some(d => keys.includes(d.key))) {                  // còn tài liệu nào thì chọn lại đúng những tài liệu đó
+      for (const d of library) { d.chosen = keys.includes(d.key); await store.put("docs", d.key, d); }
+      renderDocs();
+    }
+  } else check("models", e.model.id);
+  syncOutputs(); views[m] = e; setMode(m);
+}
+
+// ---------- hỏi ----------
+
+/** Hỏi; nếu máy chủ không còn giữ tài liệu thì gửi lại từ trình duyệt rồi hỏi tiếp. */
+async function askDocs(req) {
+  try { return await api("/api/ask_report", "POST", req); }
+  catch (e) {
+    if (!e.missing) throw e;
+    for (const key of e.missing) {
+      const d = library.find(x => x.key === key), file = d && !d.sample ? await store.get("files", key) : null;
+      if (!d || !(d.sample || file)) throw new Error("Trình duyệt không còn file này. Hãy thêm lại tài liệu.");
+      await send(d.name, file, d.sample);
+    }
+    return api("/api/ask_report", "POST", req);
+  }
+}
+
+const ask = guard(async () => {
+  const b = $("ask");
+  if (b.disabled) return;
+  b.disabled = true; b.textContent = "Đang tìm…"; $("result").classList.add("busy");
+  const question = $("question").value;
+  try {
+    show(mode() === "report"
+      ? await askDocs({question, docs: chosen().map(d => d.key), finder: picked("finders")?.id, calculator: picked("calculators")?.id,
+          candidates: +$("r-candidates").value, facts: +$("r-facts").value, top_k: +$("r-top_k").value})
+      : await api("/api/ask", "POST", {question, model: picked("models")?.id, candidates: +$("candidates").value, top_k: +$("top_k").value, max_len: +$("max_len").value}));
+    await loadHistory();
+  } finally { b.disabled = false; b.textContent = "Hỏi"; $("result").classList.remove("busy"); }
+});
+
+$("form").onsubmit = ev => { ev.preventDefault(); ask(); };
+$("question").onkeydown = ev => { if (ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); ask(); } };
+$("sample").onclick = guard(async () => { $("question").value = (await api("/api/samples"))[0]; $("question").focus(); });
+for (const k of SLIDERS) $(k).oninput = syncOutputs;
+document.querySelectorAll("[name=mode]").forEach(r => r.onchange = () => { showError(null); setMode(r.value); });
+twice($("clear"), "Bấm lần nữa để xoá hết", async () => { await api("/api/history", "DELETE"); return loadHistory(); });
+
+guard(async () => {
+  const [s, questions] = await Promise.all([api("/api/state"), api("/api/samples"), store.open()]);
+  state = {...s, questions};
+  library = (await store.all("docs")).sort((a, b) => b.added - a.added);
+  $("status").textContent = `Chạy trên ${s.device}`;
+  renderModels("models"); renderModels("finders");
+  renderModels("calculators", [{id: "none", name: "Không tính", note: "chỉ hiện các dòng tìm được"}]);
+  syncOutputs(); renderDocs(); setMode("report");
+  await loadHistory();
+})();
+</script>
+</body>
+</html>

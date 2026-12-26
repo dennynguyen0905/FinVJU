@@ -4,6 +4,7 @@
 
 # "+cu128" buộc pip lấy bản GPU; nếu bỏ đi, trên Windows pip sẽ cài bản CPU
 torch==2.11.0+cu128
+torchvision==0.26.0+cu128
 transformers==5.27.0
 numpy==2.4.6
 pandas==3.1.2
@@ -11,3 +12,6 @@ scikit-learn==1.9.1
 matplotlib==3.11.2
 tqdm==4.70.1
 rank-bm25==0.2.2
+pypdfium2==5.16.0      # đọc PDF
+opencv-python-headless==5.1.0.95   # cùng torchvision, để đọc chữ trên bản quét (src/ocr.py)
+sentencepiece==0.2.3   # model dịch câu hỏi Việt sang Anh

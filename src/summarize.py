@@ -5,6 +5,7 @@ from pathlib import Path
 from data import ROOT
 
 rows = [json.loads(p.read_text()) for p in sorted((ROOT / "results").glob("*_test.json"))]
+rows = [r for r in rows if r.get("data", "fiqa") == "fiqa"]  # điểm FinQA xem ở runs/INDEX.md
 rows.sort(key=lambda r: r["nDCG@10"])
 print(f"| Model | nDCG@10 | MRR@10 | P@1 |\n|---|---|---|---|")
 for r in rows:
@@ -25,7 +26,7 @@ try:
     ax.set_xticks([i + w for i in range(len(rows))])
     ax.set_xticklabels([r["name"] for r in rows], rotation=20, ha="right")
     ax.set_ylabel("score (test)")
-    ax.legend()
+    ax.legend(ncol=len(metrics), loc="lower center", bbox_to_anchor=(0.5, 1), frameon=False)
     fig.tight_layout()
     fig.savefig(ROOT / "results" / "comparison.png", dpi=150)
     print("đã lưu results/comparison.png")

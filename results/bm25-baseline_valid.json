@@ -1,5 +1,6 @@
 {
   "name": "bm25-baseline",
+  "data": "fiqa",
   "split": "valid",
   "n_questions": 631,
   "recall@50_upper_bound": 0.6481774960380349,

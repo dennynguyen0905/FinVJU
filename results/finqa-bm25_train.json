@@ -1,0 +1,10 @@
+{
+  "name": "finqa-bm25",
+  "data": "finqa",
+  "split": "train",
+  "n_questions": 6251,
+  "avg_candidates": 30.611742121260598,
+  "Recall@3": 0.7076585841503463,
+  "Recall@5": 0.8115745290277372,
+  "MRR@10": 0.7507756219322369
+}

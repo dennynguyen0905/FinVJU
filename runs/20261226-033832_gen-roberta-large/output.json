@@ -1,0 +1,6 @@
+{
+  "checkpoint": "checkpoint/",
+  "best_epoch": 1,
+  "selected_by": "valid ExeAcc cao nhất",
+  "valid_ExeAcc": 0.47791619479048697
+}

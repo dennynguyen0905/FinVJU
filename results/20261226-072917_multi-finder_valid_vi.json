@@ -1,0 +1,10 @@
+{
+  "name": "20261226-072917_multi-finder",
+  "data": "finqa",
+  "split": "valid_vi",
+  "n_questions": 883,
+  "avg_candidates": 30.389580973952434,
+  "Recall@3": 0.8824084560211397,
+  "Recall@5": 0.9362845817828827,
+  "MRR@10": 0.902205684085639
+}

@@ -1,0 +1,27 @@
+{
+  "run_id": "20261225-131356_msmarco-minilm",
+  "status": "xong",
+  "kind": "đầy đủ",
+  "started_at": "2026-12-25T13:13:56",
+  "finished_at": "2026-12-25T13:34:27",
+  "duration_s": 1231,
+  "command": "python src\\train.py --model cross-encoder/ms-marco-MiniLM-L-12-v2 --name msmarco-minilm",
+  "hyperparameters": {
+    "model": "cross-encoder/ms-marco-MiniLM-L-12-v2",
+    "name": "msmarco-minilm",
+    "epochs": 3,
+    "lr": 2e-05,
+    "batch_size": 16,
+    "max_len": 256,
+    "neg_per_pos": 4,
+    "warmup": 0.1,
+    "seed": 42,
+    "limit": 0
+  },
+  "environment": {
+    "python": "3.11.9",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.27.0",
+    "gpu": "NVIDIA RTX 2000 Ada Generation"
+  }
+}

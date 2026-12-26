@@ -1,4 +1,4 @@
-"""Tải dữ liệu FiQA và FinQA vào data/ (khoảng 190 MB), kiểm tra sha256 từng file.
+"""Tải dữ liệu FiQA, FinQA và hai báo cáo mẫu vào data/ (khoảng 190 MB), kiểm tra sha256 từng file.
 
     python src/download_data.py
 
@@ -38,6 +38,14 @@ FILES = [
      "a847fb7e0d61a3125a1e2909852df6b89f1ee64d2c5ff1bf689e332214deee51"),
     ("finqa/test.json", FINQA + "test.json",
      "831dbfb2e785dbc227f895ce3f24046433467aec67b09db2bd6ac7692a8a30dc"),
+    # báo cáo thật, công bố công khai, để thử phần đọc PDF (tests/bao_cao_that.json)
+    ("reports/apple-10k-2023.pdf", "https://s2.q4cdn.com/470004039/files/doc_earnings/2023/q4/filing/_10-K-Q4-2023-As-Filed.pdf",
+     "e36d41ed3a32874efba3e33dc89ef7e1329e32a26e91b453cb0e9b680288a783"),
+    ("reports/berkshire-2023.pdf", "https://www.berkshirehathaway.com/2023ar/2023ar.pdf",
+     "2132b85f9c472a6f0b141551adb08d93f88db28e6a3794e7e2b13ca3f8a57b5b"),
+    ("reports/cocacola-10k-2023.pdf",
+     "https://investors.coca-colacompany.com/filings-reports/annual-filings-10-k/content/0000021344-24-000009/0000021344-24-000009.pdf",
+     "ebc52f419a914973c9ed4c386d1116bbdb5659a6c86faea99bbffb7c31b416ee"),
 ]
 
 
@@ -51,7 +59,7 @@ def main():
             failed += not ok
             continue
         print("đang tải", rel, flush=True)
-        with urllib.request.urlopen(url, timeout=60) as r:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=60) as r:
             content = r.read()
         if hashlib.sha256(content).hexdigest() != digest:
             print("SAI sha256, không lưu:", rel)

@@ -1,0 +1,34 @@
+{
+  "run_id": "20261226-033832_gen-roberta-large",
+  "status": "dừng giữa chừng",
+  "kind": "đầy đủ",
+  "started_at": "2026-12-26T03:38:32",
+  "finished_at": null,
+  "duration_s": null,
+  "command": "python src/train_gen.py --model FacebookAI/roberta-large --retriever 20261225-234822_finqa-finbert --accum 2 --name gen-roberta-large",
+  "hyperparameters": {
+    "data": "finqa-gen",
+    "model": "FacebookAI/roberta-large",
+    "retriever": "20261225-234822_finqa-finbert",
+    "name": "gen-roberta-large",
+    "epochs": 30,
+    "lr": 2e-05,
+    "lr_decoder": 0.0002,
+    "batch_size": 16,
+    "accum": 2,
+    "max_len": 512,
+    "top_facts": 3,
+    "lookup": 0.15,
+    "dropout": 0.1,
+    "warmup": 0.05,
+    "seed": 42,
+    "limit": 0
+  },
+  "environment": {
+    "python": "3.11.9",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.27.0",
+    "gpu": "NVIDIA RTX 2000 Ada Generation"
+  },
+  "error": "Claude Code tự dừng lúc 03:49 vì máy sắp hết bộ nhớ, mới xong epoch 1/30"
+}

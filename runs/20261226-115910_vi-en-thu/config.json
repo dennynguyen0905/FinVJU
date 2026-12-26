@@ -1,0 +1,28 @@
+{
+  "run_id": "20261226-115910_vi-en-thu",
+  "status": "xong",
+  "kind": "thử (200 câu)",
+  "started_at": "2026-12-26T11:59:10",
+  "finished_at": "2026-12-26T11:59:25",
+  "duration_s": 15,
+  "command": "python src/train_translate.py --name vi-en-thu --limit 200 --epochs 1 --terms 200",
+  "hyperparameters": {
+    "data": "vi-en",
+    "name": "vi-en-thu",
+    "model": "Helsinki-NLP/opus-mt-vi-en",
+    "epochs": 1,
+    "lr": 5e-05,
+    "batch_size": 64,
+    "max_len": 160,
+    "ask_weight": 2,
+    "terms": 200,
+    "seed": 42,
+    "limit": 200
+  },
+  "environment": {
+    "python": "3.11.9",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.27.0",
+    "gpu": "NVIDIA RTX 2000 Ada Generation"
+  }
+}

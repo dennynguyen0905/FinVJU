@@ -1,0 +1,11 @@
+{
+  "valid_per_epoch": [
+    {
+      "epoch": 1,
+      "train_loss": 2.607082744439443,
+      "time_s": 6.628018856048584,
+      "valid_WordF1": 0.6206386831818707
+    }
+  ],
+  "evaluations": {}
+}

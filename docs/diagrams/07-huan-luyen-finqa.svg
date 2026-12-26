@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" font-family="Segoe UI, Open Sans, Arial, sans-serif"><defs><marker id="m1B2A57" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1B2A57"/></marker><marker id="mF79A2E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#F79A2E"/></marker><marker id="mC8322B" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C8322B"/></marker></defs><rect width="100%" height="100%" fill="white"/>
+<text x="600.0" y="45.1" font-size="26" fill="#1A1A1A" font-weight="700" font-style="normal" text-anchor="middle">Hai model của phần báo cáo được train thế nào</text>
+<rect x="290" y="70" width="620" height="50" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="600.0" y="101.0" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">FinQA: 8.281 câu hỏi trên trang báo cáo thật</text>
+<path d="M600,120 L600,146 L290,146 L290,176" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<path d="M600,146 L910,146 L910,176" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="40" y="178" width="500" height="300" rx="6" fill="#EFEFEF" stroke="#B8B8B8" stroke-width="1.5"/>
+<text x="54" y="203.2" font-size="15" fill="#1A1A1A" font-weight="600" font-style="normal" text-anchor="start">Model tìm dòng (src/train.py)</text>
+<rect x="70" y="215" width="440" height="60" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="290.0" y="239.9" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">Câu hỏi + 1 dòng của trang</text>
+<text x="290.0" y="261.9" font-size="14" fill="white" font-weight="400" font-style="normal" text-anchor="middle">53.441 cặp mỗi epoch, 1 dòng đúng ghép 4 dòng sai</text>
+<path d="M290,275 L290,302" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="70" y="304" width="440" height="60" rx="4" fill="#F79A2E" stroke="none" stroke-width="1.5"/>
+<text x="290.0" y="328.9" font-size="17" fill="#1A1A1A" font-weight="600" font-style="normal" text-anchor="middle">FinBERT, BERT-base hoặc MiniLM</text>
+<text x="290.0" y="350.9" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="middle">học trả lời: dòng này có cần cho câu hỏi không?</text>
+<path d="M290,364 L290,391" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="70" y="393" width="440" height="60" rx="4" fill="#4F8F35" stroke="none" stroke-width="1.5"/>
+<text x="290.0" y="417.9" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">Giữ epoch có Recall@3 cao nhất</text>
+<text x="290.0" y="439.9" font-size="14" fill="white" font-weight="400" font-style="normal" text-anchor="middle">trên 883 câu valid</text>
+<rect x="660" y="178" width="500" height="300" rx="6" fill="#EFEFEF" stroke="#B8B8B8" stroke-width="1.5"/>
+<text x="674" y="203.2" font-size="15" fill="#1A1A1A" font-weight="600" font-style="normal" text-anchor="start">Model sinh phép tính (src/train_gen.py)</text>
+<rect x="690" y="215" width="440" height="60" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="910.0" y="239.9" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">Câu hỏi + các dòng tìm được</text>
+<text x="910.0" y="261.9" font-size="14" fill="white" font-weight="400" font-style="normal" text-anchor="middle">thêm 15% câu tra một con số, tự sinh từ bảng</text>
+<path d="M910,275 L910,302" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="690" y="304" width="440" height="60" rx="4" fill="#F79A2E" stroke="none" stroke-width="1.5"/>
+<text x="910.0" y="328.9" font-size="17" fill="#1A1A1A" font-weight="600" font-style="normal" text-anchor="middle">Encoder + decoder LSTM</text>
+<text x="910.0" y="350.9" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="middle">học viết: subtract(a, b), divide(#0, b)</text>
+<path d="M910,364 L910,391" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="690" y="393" width="440" height="60" rx="4" fill="#4F8F35" stroke="none" stroke-width="1.5"/>
+<text x="910.0" y="417.9" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">Giữ epoch có nhiều đáp số đúng nhất</text>
+<text x="910.0" y="439.9" font-size="14" fill="white" font-weight="400" font-style="normal" text-anchor="middle">trên 883 câu valid</text>
+<path d="M510,423 L600,423 L600,245 L687,245" fill="none" stroke="#F79A2E" stroke-width="2.2" stroke-dasharray="8 6" marker-end="url(#mF79A2E)"/>
+<text x="600" y="516.9" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="middle">Nét đứt: model tìm dòng phải train xong trước, vì kết quả của nó là đầu vào của model sinh phép tính.</text>
+<text x="600" y="540.9" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="middle">Test (1.147 câu) để riêng, chỉ chấm một lần ở cuối.</text>
+</svg>

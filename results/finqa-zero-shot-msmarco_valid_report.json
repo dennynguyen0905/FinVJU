@@ -1,0 +1,10 @@
+{
+  "name": "finqa-zero-shot-msmarco",
+  "data": "finqa",
+  "split": "valid_report",
+  "n_questions": 883,
+  "avg_candidates": 49.52887882219706,
+  "Recall@3": 0.7379267108882057,
+  "Recall@5": 0.8300895216523757,
+  "MRR@10": 0.7865353502669479
+}

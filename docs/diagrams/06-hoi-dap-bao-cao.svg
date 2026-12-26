@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="640" viewBox="0 0 1240 640" font-family="Segoe UI, Open Sans, Arial, sans-serif"><defs><marker id="m1B2A57" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1B2A57"/></marker><marker id="mF79A2E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#F79A2E"/></marker><marker id="mC8322B" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C8322B"/></marker></defs><rect width="100%" height="100%" fill="white"/>
+<text x="620.0" y="45.1" font-size="26" fill="#1A1A1A" font-weight="700" font-style="normal" text-anchor="middle">Hỏi đáp trên một file báo cáo tài chính</text>
+<rect x="40" y="90" width="200" height="66" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="140.0" y="118.0" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">File PDF</text>
+<text x="140.0" y="139.9" font-size="14" fill="white" font-weight="400" font-style="normal" text-anchor="middle">tiếng Anh hoặc tiếng Việt</text>
+<path d="M240,123 L297,123" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="300" y="90" width="330" height="66" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="465.0" y="118.0" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">Tách câu và dòng bảng</text>
+<text x="465.0" y="139.9" font-size="14" fill="white" font-weight="400" font-style="normal" text-anchor="middle">nhớ số trang, tên cột, mục cha</text>
+<path d="M630,123 L687,123" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="690" y="90" width="250" height="66" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="815.0" y="118.0" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">900 đến 3.900 dòng</text>
+<text x="815.0" y="139.9" font-size="14" fill="white" font-weight="400" font-style="normal" text-anchor="middle">mỗi dòng là một ứng viên</text>
+<rect x="970" y="90" width="230" height="66" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="1085.0" y="118.0" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">Câu hỏi</text>
+<text x="1085.0" y="139.9" font-size="14" fill="white" font-weight="400" font-style="normal" text-anchor="middle">tiếng Anh hoặc tiếng Việt</text>
+<rect x="40" y="215" width="560" height="330" rx="6" fill="#EFEFEF" stroke="#B8B8B8" stroke-width="1.5"/>
+<text x="54" y="240.2" font-size="15" fill="#1A1A1A" font-weight="600" font-style="normal" text-anchor="start">Giai đoạn 1: tìm đúng dòng</text>
+<path d="M815,156 L815,185 L268,185 L268,262" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<path d="M1085,156 L1085,185 L815,185" fill="none" stroke="#1B2A57" stroke-width="2.2"/>
+<rect x="70" y="265" width="220" height="66" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="180.0" y="292.9" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">BM25</text>
+<text x="180.0" y="314.9" font-size="14" fill="white" font-weight="400" font-style="normal" text-anchor="middle">giữ 200 dòng trùng từ khóa</text>
+<path d="M180,331 L180,360" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<circle cx="180" cy="445" r="82" fill="#F79A2E" stroke="#D97F14" stroke-width="2"/>
+<text x="180" y="429.6" font-size="18" fill="#1A1A1A" font-weight="700" font-style="normal" text-anchor="middle">Model</text>
+<text x="180" y="453.0" font-size="18" fill="#1A1A1A" font-weight="700" font-style="normal" text-anchor="middle">tìm dòng</text>
+<text x="180" y="473.9" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="middle">chấm từng dòng</text>
+<path d="M290,298 L440,298 L440,407" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<text x="365" y="285.9" font-size="14" fill="#1A1A1A" font-weight="600" font-style="normal" text-anchor="middle">thứ hạng BM25</text>
+<path d="M262,445 L327,445" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="330" y="410" width="240" height="70" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="450.0" y="439.9" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">Gộp hai thứ hạng</text>
+<text x="450.0" y="461.9" font-size="14" fill="white" font-weight="400" font-style="normal" text-anchor="middle">bỏ dòng lặp ở trang khác</text>
+<text x="450" y="514.9" font-size="14" fill="#1A1A1A" font-weight="600" font-style="normal" text-anchor="middle">giữ 5 dòng đầu</text>
+<rect x="660" y="215" width="540" height="330" rx="6" fill="#EFEFEF" stroke="#B8B8B8" stroke-width="1.5"/>
+<text x="674" y="240.2" font-size="15" fill="#1A1A1A" font-weight="600" font-style="normal" text-anchor="start">Giai đoạn 2: tính đáp số</text>
+<path d="M570,445 L694,445" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<circle cx="780" cy="445" r="82" fill="#F79A2E" stroke="#D97F14" stroke-width="2"/>
+<text x="780" y="429.6" font-size="18" fill="#1A1A1A" font-weight="700" font-style="normal" text-anchor="middle">Model sinh</text>
+<text x="780" y="453.0" font-size="18" fill="#1A1A1A" font-weight="700" font-style="normal" text-anchor="middle">phép tính</text>
+<text x="780" y="473.9" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="middle">chọn số, chọn phép</text>
+<text x="780" y="284.7" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="middle">Model không tự viết ra con số,</text>
+<text x="780" y="302.9" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="middle">chỉ chọn số có trong các dòng</text>
+<text x="780" y="321.1" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="middle">hoặc hằng số như 100</text>
+<path d="M862,445 L917,445" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="920" y="410" width="250" height="70" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="1045.0" y="439.9" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">Máy thực thi</text>
+<text x="1045.0" y="461.9" font-size="14" fill="white" font-weight="400" font-style="normal" text-anchor="middle">(383285 − 394328) ÷ 394328</text>
+<path d="M1045,410 L1045,351" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="920" y="283" width="250" height="66" rx="4" fill="#4F8F35" stroke="none" stroke-width="1.5"/>
+<text x="1045.0" y="310.9" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">Đáp số: −2,8%</text>
+<text x="1045.0" y="332.9" font-size="14" fill="white" font-weight="400" font-style="normal" text-anchor="middle">kèm công thức</text>
+<path d="M450,480 L450,495" fill="none" stroke="#1B2A57" stroke-width="2.2"/>
+<path d="M450,525 L450,592 L497,592" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="500" y="566" width="300" height="52" rx="4" fill="#4F8F35" stroke="none" stroke-width="1.5"/>
+<text x="650.0" y="598.0" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">Dòng trích dẫn kèm số trang</text>
+<text x="820" y="596.9" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="start">luôn hiện, để người đọc tự kiểm tra lại</text>
+</svg>

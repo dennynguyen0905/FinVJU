@@ -1,0 +1,13 @@
+{
+  "valid_per_epoch": [
+    {
+      "epoch": 1,
+      "train_loss": 1.1715790162793256,
+      "time_s": 360.4904615879059,
+      "valid_ExeAcc": 0.48357870894677235,
+      "valid_ProgAcc": 0.44394110985277463,
+      "valid_LookupAcc": 0.9366197183098591
+    }
+  ],
+  "evaluations": {}
+}

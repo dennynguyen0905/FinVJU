@@ -1,0 +1,42 @@
+{
+  "valid_per_epoch": [
+    {
+      "epoch": 1,
+      "train_loss": 0.25374537531412406,
+      "time_s": 232.4992973804474,
+      "valid_Recall@3": 0.8943469233673083,
+      "valid_Recall@5": 0.9309820417408182,
+      "valid_MRR@10": 0.9395005302989448
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.17988556388370297,
+      "time_s": 242.46615552902222,
+      "valid_Recall@3": 0.9009936364126622,
+      "valid_Recall@5": 0.9432508224127699,
+      "valid_MRR@10": 0.9478954322385807
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.15462023846231415,
+      "time_s": 217.23508071899414,
+      "valid_Recall@3": 0.8995780078735908,
+      "valid_Recall@5": 0.9455158280752841,
+      "valid_MRR@10": 0.9450075500188753
+    }
+  ],
+  "evaluations": {
+    "valid": {
+      "evaluated_at": "2026-12-26T01:50:00",
+      "name": "20261226-013646_finqa-msmarco-minilm",
+      "data": "finqa",
+      "split": "valid",
+      "n_questions": 883,
+      "avg_candidates": 30.389580973952434,
+      "Recall@3": 0.9009936364126622,
+      "Recall@5": 0.9432508224127699,
+      "MRR@10": 0.9478954322385807,
+      "max_len": 256
+    }
+  }
+}

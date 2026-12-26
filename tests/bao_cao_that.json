@@ -1,0 +1,449 @@
+[
+ {
+  "file": "apple-10k-2023.pdf",
+  "name": "Apple, báo cáo 10-K năm tài chính 2023",
+  "questions": [
+   {
+    "kind": "tra số",
+    "question": "What was the total net sales in 2023?",
+    "numbers": [
+     383285
+    ],
+    "answer": 383285
+   },
+   {
+    "kind": "tra số",
+    "question": "What was the net income in 2022?",
+    "numbers": [
+     99803
+    ],
+    "answer": 99803
+   },
+   {
+    "kind": "tra số",
+    "question": "How much did the company spend on research and development in 2023?",
+    "numbers": [
+     29915
+    ],
+    "answer": 29915
+   },
+   {
+    "kind": "tra số",
+    "question": "What were total assets as of September 30, 2023?",
+    "numbers": [
+     352583
+    ],
+    "answer": 352583
+   },
+   {
+    "kind": "tra số",
+    "question": "How much cash was paid for income taxes in 2023?",
+    "numbers": [
+     18679
+    ],
+    "answer": 18679
+   },
+   {
+    "kind": "tra số",
+    "question": "What were net sales in Greater China in 2022?",
+    "numbers": [
+     74200
+    ],
+    "answer": 74200
+   },
+   {
+    "kind": "tra số",
+    "question": "What was iPhone net sales in 2023?",
+    "numbers": [
+     200583
+    ],
+    "answer": 200583
+   },
+   {
+    "kind": "tra số",
+    "question": "What was diluted earnings per share in 2023?",
+    "numbers": [
+     6.13
+    ],
+    "answer": 6.13
+   },
+   {
+    "kind": "tra số",
+    "question": "How many full-time equivalent employees did the company have?",
+    "numbers": [
+     161000
+    ],
+    "answer": 161000
+   },
+   {
+    "kind": "tra số",
+    "question": "What was the total term debt principal in 2023?",
+    "numbers": [
+     106572
+    ],
+    "answer": 106572
+   },
+   {
+    "kind": "tính",
+    "question": "What was the percentage change in total net sales from 2022 to 2023?",
+    "numbers": [
+     383285,
+     394328
+    ],
+    "answer": -0.028
+   },
+   {
+    "kind": "tính",
+    "question": "What was gross margin as a percentage of total net sales in 2023?",
+    "numbers": [
+     169148,
+     383285
+    ],
+    "answer": 0.44131
+   },
+   {
+    "kind": "tính",
+    "question": "What was the change in net income from 2022 to 2023?",
+    "numbers": [
+     96995,
+     99803
+    ],
+    "answer": -2808
+   },
+   {
+    "kind": "tính",
+    "question": "What portion of total net sales was spent on research and development in 2023?",
+    "numbers": [
+     29915,
+     383285
+    ],
+    "answer": 0.07805
+   },
+   {
+    "kind": "tính",
+    "question": "What was the ratio of total current assets to total current liabilities in 2023?",
+    "numbers": [
+     143566,
+     145308
+    ],
+    "answer": 0.98801
+   },
+   {
+    "kind": "tính",
+    "question": "What was the growth rate of services net sales from 2022 to 2023?",
+    "numbers": [
+     85200,
+     78129
+    ],
+    "answer": 0.0905
+   },
+   {
+    "kind": "tính",
+    "question": "What percentage of total net sales came from the Americas in 2023?",
+    "numbers": [
+     162560,
+     383285
+    ],
+    "answer": 0.42412
+   },
+   {
+    "kind": "tính",
+    "question": "What was the total amount of common stock repurchases in 2022 and 2023?",
+    "numbers": [
+     77550,
+     89402
+    ],
+    "answer": 166952
+   }
+  ],
+  "split": "valid"
+ },
+ {
+  "file": "berkshire-2023.pdf",
+  "name": "Berkshire Hathaway, báo cáo thường niên 2023",
+  "questions": [
+   {
+    "kind": "tra số",
+    "question": "What were total revenues in 2023?",
+    "numbers": [
+     364482
+    ],
+    "answer": 364482
+   },
+   {
+    "kind": "tra số",
+    "question": "What were insurance premiums earned in 2021?",
+    "numbers": [
+     69460
+    ],
+    "answer": 69460
+   },
+   {
+    "kind": "tra số",
+    "question": "What was income tax expense in 2023?",
+    "numbers": [
+     23019
+    ],
+    "answer": 23019
+   },
+   {
+    "kind": "tra số",
+    "question": "What were net earnings per average equivalent Class A share in 2023?",
+    "numbers": [
+     66412
+    ],
+    "answer": 66412
+   },
+   {
+    "kind": "tra số",
+    "question": "What were total liabilities as of December 31, 2023?",
+    "numbers": [
+     499208
+    ],
+    "answer": 499208
+   },
+   {
+    "kind": "tra số",
+    "question": "What were freight rail transportation revenues in 2022?",
+    "numbers": [
+     25802
+    ],
+    "answer": 25802
+   },
+   {
+    "kind": "tính",
+    "question": "What was the percentage change in total revenues from 2022 to 2023?",
+    "numbers": [
+     364482,
+     302020
+    ],
+    "answer": 0.20681
+   },
+   {
+    "kind": "tính",
+    "question": "What was the increase in insurance premiums earned from 2021 to 2022?",
+    "numbers": [
+     74576,
+     69460
+    ],
+    "answer": 5116
+   },
+   {
+    "kind": "tính",
+    "question": "What percentage of total revenues came from sales and service revenues in 2023?",
+    "numbers": [
+     155687,
+     364482
+    ],
+    "answer": 0.42715
+   },
+   {
+    "kind": "tính",
+    "question": "What was the change in total costs and expenses between 2022 and 2023?",
+    "numbers": [
+     321144,
+     266484
+    ],
+    "answer": 54660
+   },
+   {
+    "kind": "tính",
+    "question": "What was the average of total revenues in 2021, 2022 and 2023?",
+    "numbers": [
+     276185,
+     302020,
+     364482
+    ],
+    "answer": 314229.0
+   },
+   {
+    "kind": "tính",
+    "question": "What was the growth in total liabilities from 2022 to 2023 in percent?",
+    "numbers": [
+     499208,
+     466784
+    ],
+    "answer": 0.06946
+   }
+  ],
+  "split": "valid"
+ },
+ {
+  "file": "cocacola-10k-2023.pdf",
+  "name": "Coca-Cola, báo cáo 10-K năm 2023",
+  "split": "test",
+  "questions": [
+   {
+    "kind": "tra số",
+    "question": "What were the net operating revenues in 2023?",
+    "numbers": [
+     45754
+    ],
+    "answer": 45754
+   },
+   {
+    "kind": "tra số",
+    "question": "What was the gross profit in 2022?",
+    "numbers": [
+     25004
+    ],
+    "answer": 25004
+   },
+   {
+    "kind": "tra số",
+    "question": "What was the interest expense in 2023?",
+    "numbers": [
+     1527
+    ],
+    "answer": 1527
+   },
+   {
+    "kind": "tra số",
+    "question": "How much did the company spend on advertising in 2023?",
+    "numbers": [
+     5010
+    ],
+    "answer": 5010
+   },
+   {
+    "kind": "tra số",
+    "question": "What was the diluted net income per share in 2023?",
+    "numbers": [
+     2.47
+    ],
+    "answer": 2.47
+   },
+   {
+    "kind": "tra số",
+    "question": "What was the value of inventories as of December 31, 2023?",
+    "numbers": [
+     4424
+    ],
+    "answer": 4424
+   },
+   {
+    "kind": "tra số",
+    "question": "What was the total long-term debt as of December 31, 2022?",
+    "numbers": [
+     36377
+    ],
+    "answer": 36377
+   },
+   {
+    "kind": "tra số",
+    "question": "How much did the company pay in dividends in 2023?",
+    "numbers": [
+     7952
+    ],
+    "answer": 7952
+   },
+   {
+    "kind": "tra số",
+    "question": "How many employees did the company have as of December 31, 2023?",
+    "numbers": [
+     79100
+    ],
+    "answer": 79100
+   },
+   {
+    "kind": "tra số",
+    "question": "What was the fair value of the investment in Monster Beverage Corporation in 2023?",
+    "numbers": [
+     11766
+    ],
+    "answer": 11766
+   },
+   {
+    "kind": "tính",
+    "question": "What was the percentage change in net operating revenues from 2022 to 2023?",
+    "numbers": [
+     45754,
+     43004
+    ],
+    "answer": 0.063948
+   },
+   {
+    "kind": "tính",
+    "question": "What was the gross profit margin in 2023?",
+    "numbers": [
+     27234,
+     45754
+    ],
+    "answer": 0.595227
+   },
+   {
+    "kind": "tính",
+    "question": "What was the change in operating income from 2022 to 2023?",
+    "numbers": [
+     11311,
+     10909
+    ],
+    "answer": 402
+   },
+   {
+    "kind": "tính",
+    "question": "What was the effective tax rate in 2023?",
+    "numbers": [
+     2249,
+     12952
+    ],
+    "answer": 0.173641
+   },
+   {
+    "kind": "tính",
+    "question": "What percentage of total assets was goodwill as of December 31, 2023?",
+    "numbers": [
+     18358,
+     97703
+    ],
+    "answer": 0.187896
+   },
+   {
+    "kind": "tính",
+    "question": "What was the growth rate of advertising expenses from 2022 to 2023?",
+    "numbers": [
+     5010,
+     4319
+    ],
+    "answer": 0.159991
+   },
+   {
+    "kind": "tính",
+    "question": "What was the current ratio as of December 31, 2023?",
+    "numbers": [
+     26732,
+     23571
+    ],
+    "answer": 1.134105
+   },
+   {
+    "kind": "tính",
+    "question": "What was the average net cash provided by operating activities for 2021, 2022 and 2023?",
+    "numbers": [
+     11599,
+     11018,
+     12625
+    ],
+    "answer": 11747.333333
+   },
+   {
+    "kind": "tính",
+    "question": "What was the total purchases of property, plant and equipment in 2022 and 2023?",
+    "numbers": [
+     1852,
+     1484
+    ],
+    "answer": 3336
+   },
+   {
+    "kind": "tính",
+    "question": "What was the difference between the fair value and the carrying value of the investment in Coca-Cola HBC AG?",
+    "numbers": [
+     2296,
+     1252
+    ],
+    "answer": 1044
+   }
+  ]
+ }
+]

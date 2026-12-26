@@ -1,0 +1,33 @@
+{
+  "run_id": "20261226-020427_gen-finbert",
+  "status": "xong",
+  "kind": "đầy đủ",
+  "started_at": "2026-12-26T02:04:27",
+  "finished_at": "2026-12-26T03:21:21",
+  "duration_s": 4614,
+  "command": "python src/train_gen.py --model ProsusAI/finbert --retriever 20261225-234822_finqa-finbert --name gen-finbert",
+  "hyperparameters": {
+    "data": "finqa-gen",
+    "model": "ProsusAI/finbert",
+    "retriever": "20261225-234822_finqa-finbert",
+    "name": "gen-finbert",
+    "epochs": 30,
+    "lr": 2e-05,
+    "lr_decoder": 0.0002,
+    "batch_size": 16,
+    "accum": 1,
+    "max_len": 512,
+    "top_facts": 3,
+    "lookup": 0.15,
+    "dropout": 0.1,
+    "warmup": 0.05,
+    "seed": 42,
+    "limit": 0
+  },
+  "environment": {
+    "python": "3.11.9",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.27.0",
+    "gpu": "NVIDIA RTX 2000 Ada Generation"
+  }
+}

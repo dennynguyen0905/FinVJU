@@ -1,0 +1,6 @@
+{
+  "checkpoint": "checkpoint/",
+  "best_epoch": 2,
+  "selected_by": "valid WordF1 cao nhất",
+  "valid_WordF1": 0.8370529921014053
+}

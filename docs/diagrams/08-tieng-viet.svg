@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="720" viewBox="0 0 1240 720" font-family="Segoe UI, Open Sans, Arial, sans-serif"><defs><marker id="m1B2A57" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1B2A57"/></marker><marker id="mF79A2E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#F79A2E"/></marker><marker id="mC8322B" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C8322B"/></marker></defs><rect width="100%" height="100%" fill="white"/>
+<text x="620.0" y="45.1" font-size="26" fill="#1A1A1A" font-weight="700" font-style="normal" text-anchor="middle">Phần tiếng Việt: dữ liệu để train và lúc trả lời</text>
+<rect x="40" y="70" width="1160" height="300" rx="6" fill="#EFEFEF" stroke="#B8B8B8" stroke-width="1.5"/>
+<text x="54" y="95.2" font-size="15" fill="#1A1A1A" font-weight="600" font-style="normal" text-anchor="start">Khi train</text>
+<rect x="70" y="110" width="330" height="60" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="235.0" y="134.9" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">FinQA tiếng Anh</text>
+<text x="235.0" y="156.9" font-size="14" fill="white" font-weight="400" font-style="normal" text-anchor="middle">7.134 câu train và valid</text>
+<path d="M400,140 L447,140" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="450" y="110" width="330" height="60" rx="4" fill="#F79A2E" stroke="none" stroke-width="1.5"/>
+<text x="615.0" y="134.9" font-size="17" fill="#1A1A1A" font-weight="600" font-style="normal" text-anchor="middle">Dịch bằng MADLAD-400</text>
+<text x="615.0" y="156.9" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="middle">con số giữ nguyên, sai thì dịch lại</text>
+<path d="M780,140 L827,140" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="830" y="110" width="340" height="60" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="1000.0" y="134.9" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">Bốn bản của mỗi câu</text>
+<text x="1000.0" y="156.9" font-size="14" fill="white" font-weight="400" font-style="normal" text-anchor="middle">Anh, Việt, và hai bản hỏi chéo</text>
+<rect x="70" y="200" width="330" height="60" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="235.0" y="224.9" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">Báo cáo của 100 công ty Việt Nam</text>
+<text x="235.0" y="246.9" font-size="14" fill="white" font-weight="400" font-style="normal" text-anchor="middle">chia train, valid, test theo công ty</text>
+<path d="M400,230 L447,230" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="450" y="200" width="330" height="60" rx="4" fill="#F79A2E" stroke="none" stroke-width="1.5"/>
+<text x="615.0" y="224.9" font-size="17" fill="#1A1A1A" font-weight="600" font-style="normal" text-anchor="middle">Tự sinh câu hỏi từ bảng</text>
+<text x="615.0" y="246.9" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="middle">biết chắc dòng đúng và đáp số</text>
+<path d="M780,230 L827,230" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="830" y="200" width="340" height="60" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="1000.0" y="224.9" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">8.000 câu trên báo cáo Việt thật</text>
+<text x="1000.0" y="246.9" font-size="14" fill="white" font-weight="400" font-style="normal" text-anchor="middle">tra số, tăng giảm, tỷ trọng, hệ số</text>
+<path d="M1000,170 L1000,197" fill="none" stroke="#1B2A57" stroke-width="2.2"/>
+<path d="M1000,260 L1000,287" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="450" y="290" width="720" height="56" rx="4" fill="#4F8F35" stroke="none" stroke-width="1.5"/>
+<text x="810.0" y="323.9" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">Một model tìm dòng (BGE-M3) và một model tính (XLM-RoBERTa) cho cả hai thứ tiếng</text>
+<rect x="40" y="400" width="1160" height="280" rx="6" fill="#EFEFEF" stroke="#B8B8B8" stroke-width="1.5"/>
+<text x="54" y="425.2" font-size="15" fill="#1A1A1A" font-weight="600" font-style="normal" text-anchor="start">Khi trả lời</text>
+<rect x="70" y="440" width="250" height="60" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="195.0" y="464.9" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">Báo cáo tiếng Việt</text>
+<text x="195.0" y="486.9" font-size="14" fill="white" font-weight="400" font-style="normal" text-anchor="middle">thường là ảnh quét</text>
+<path d="M320,470 L367,470" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="370" y="440" width="330" height="60" rx="4" fill="#F79A2E" stroke="none" stroke-width="1.5"/>
+<text x="535.0" y="464.9" font-size="17" fill="#1A1A1A" font-weight="600" font-style="normal" text-anchor="middle">Đọc chữ ngay trên máy chủ</text>
+<text x="535.0" y="486.9" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="middle">PP-OCRv6 đọc số, PaddleOCR-VL đọc chữ</text>
+<path d="M700,470 L747,470" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="750" y="440" width="420" height="60" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="960.0" y="464.9" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">Dựng bảng theo mẫu Việt Nam</text>
+<text x="960.0" y="486.9" font-size="14" fill="white" font-weight="400" font-style="normal" text-anchor="middle">bỏ cột mã số; “Số đầu năm” thành ngày cụ thể</text>
+<path d="M960,500 L960,607" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="70" y="530" width="250" height="60" rx="4" fill="#1F6FB5" stroke="none" stroke-width="1.5"/>
+<text x="195.0" y="555.0" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">Hỏi Việt, báo cáo Anh</text>
+<text x="195.0" y="576.9" font-size="14" fill="white" font-weight="400" font-style="normal" text-anchor="middle">không có từ khóa chung</text>
+<path d="M320,560 L367,560" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="370" y="530" width="330" height="60" rx="4" fill="#F79A2E" stroke="none" stroke-width="1.5"/>
+<text x="535.0" y="555.0" font-size="17" fill="#1A1A1A" font-weight="600" font-style="normal" text-anchor="middle">Dịch câu hỏi sang tiếng Anh</text>
+<text x="535.0" y="576.9" font-size="14" fill="#1A1A1A" font-weight="400" font-style="normal" text-anchor="middle">model dịch nhỏ, train theo từ tài chính</text>
+<path d="M535,590 L535,635 L747,635" fill="none" stroke="#1B2A57" stroke-width="2.2" marker-end="url(#m1B2A57)"/>
+<rect x="750" y="610" width="420" height="50" rx="4" fill="#4F8F35" stroke="none" stroke-width="1.5"/>
+<text x="960.0" y="641.0" font-size="17" fill="white" font-weight="600" font-style="normal" text-anchor="middle">Tìm dòng rồi tính như sơ đồ 6</text>
+</svg>

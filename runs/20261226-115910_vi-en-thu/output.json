@@ -1,0 +1,43 @@
+{
+  "checkpoint": "checkpoint/",
+  "best_epoch": 1,
+  "selected_by": "valid WordF1 cao nhất",
+  "valid_WordF1": 0.6206386831818707,
+  "files": [
+    {
+      "name": "config.json",
+      "bytes": 1350,
+      "sha256": "bd4f7469cdc5477204b079438d37c1cbe64a91790a05e245da6df0dccc35678d"
+    },
+    {
+      "name": "generation_config.json",
+      "bytes": 304,
+      "sha256": "4fcfce15c4fce444384f247cee478d452116ef8e284cd0819da75114d0770a71"
+    },
+    {
+      "name": "model.safetensors",
+      "bytes": 286855468,
+      "sha256": "3ebffaefe5c9ac52f775a0237112f9d8b1d3c56ebaad86bc8033596acb184ef9"
+    },
+    {
+      "name": "source.spm",
+      "bytes": 756168,
+      "sha256": "9deb4f9e7bebd3876f4bf238a9eb52f2f95a1fba2210a4a8239167c55c15e67d"
+    },
+    {
+      "name": "target.spm",
+      "bytes": 808853,
+      "sha256": "629182070d11db929990c603779345a11743b749f6586f224829303fa979c138"
+    },
+    {
+      "name": "tokenizer_config.json",
+      "bytes": 891,
+      "sha256": "541bcc2ed7504796d7ae8e5bdc770d5f9f0fed1e18ff874478f0fa1822b933d8"
+    },
+    {
+      "name": "vocab.json",
+      "bytes": 1354817,
+      "sha256": "12a5107f47747fa5e51f7a082cfd65801115d15c5f81a4c6365be2786e01c471"
+    }
+  ]
+}

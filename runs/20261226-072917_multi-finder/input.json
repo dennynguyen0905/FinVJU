@@ -1,0 +1,48 @@
+{
+  "base_model": {
+    "name": "BAAI/bge-reranker-v2-m3",
+    "hf_commit": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
+  },
+  "data_files": [
+    {
+      "path": "data/finqa/train.json",
+      "bytes": 78216616,
+      "sha256": "49f237eb9779b569473b26b08048867d04635a7cc39ad6a7a5664c55bb428db6"
+    },
+    {
+      "path": "data/finqa/dev.json",
+      "bytes": 10954658,
+      "sha256": "a847fb7e0d61a3125a1e2909852df6b89f1ee64d2c5ff1bf689e332214deee51"
+    },
+    {
+      "path": "data/finqa_vi/train.json",
+      "bytes": 34763086,
+      "sha256": "d6cdae96956632574c230c4720960a1a5ce76b0622b205b262861f488d968aed"
+    },
+    {
+      "path": "data/finqa_vi/dev.json",
+      "bytes": 4836041,
+      "sha256": "241218739362b19811b2576cab167432b0bb14e3ecbca6cdbda5ee1acf388299"
+    },
+    {
+      "path": "data/vi_native/train.json",
+      "bytes": 68243100,
+      "sha256": "c1d16d335c940b2db9d4a85329c3af8226fcc1d3e8930754ceb3e64fa998d41e"
+    },
+    {
+      "path": "data/vi_native/dev.json",
+      "bytes": 5055686,
+      "sha256": "d4d52b4db89d8629fa1bb94905a648d33f79eb97789b53a3163efad097b84a38"
+    }
+  ],
+  "n_train_questions": 17502,
+  "n_valid_questions": 4132,
+  "n_train_pairs_per_epoch": 137372,
+  "n_positive_pairs": 27482,
+  "format": "[CLS] câu hỏi [SEP] đoạn trả lời [SEP] -> nhãn 1 (đúng) / 0 (sai)",
+  "example": {
+    "question": "how much percentage has backlog increased from 2014 to 2015",
+    "passage": "backlog by reportable segment as of october 25 , 2015 and october 26 , 2014 was as follows : 2015 2014 ( in millions , except percentages ) .",
+    "label": 1
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "run_id": "20261226-120821_vi-en",
+  "status": "dừng giữa chừng",
+  "kind": "đầy đủ",
+  "started_at": "2026-12-26T12:08:21",
+  "finished_at": null,
+  "duration_s": null,
+  "command": "python src/train_translate.py --name vi-en",
+  "hyperparameters": {
+    "data": "vi-en",
+    "name": "vi-en",
+    "model": "Helsinki-NLP/opus-mt-vi-en",
+    "epochs": 3,
+    "lr": 5e-05,
+    "batch_size": 32,
+    "max_len": 160,
+    "ask_weight": 2,
+    "terms": 4000,
+    "seed": 42,
+    "limit": 0
+  },
+  "environment": {
+    "python": "3.11.9",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.27.0",
+    "gpu": "NVIDIA RTX 2000 Ada Generation"
+  },
+  "error": "tự dừng sau 1 phút: máy sắp hết bộ nhớ, chạy lại với --gpu_gb 5"
+}

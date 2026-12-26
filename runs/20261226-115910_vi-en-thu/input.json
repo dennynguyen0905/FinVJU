@@ -1,0 +1,38 @@
+{
+  "base_model": {
+    "name": "Helsinki-NLP/opus-mt-vi-en",
+    "hf_commit": "c8d2853e77f5fae31124d993e0b35176b1c8914e"
+  },
+  "data_files": [
+    {
+      "path": "data/finqa/train.json",
+      "bytes": 78216616,
+      "sha256": "49f237eb9779b569473b26b08048867d04635a7cc39ad6a7a5664c55bb428db6"
+    },
+    {
+      "path": "data/finqa/dev.json",
+      "bytes": 10954658,
+      "sha256": "a847fb7e0d61a3125a1e2909852df6b89f1ee64d2c5ff1bf689e332214deee51"
+    },
+    {
+      "path": "data/finqa_vi/train.json",
+      "bytes": 34763086,
+      "sha256": "d6cdae96956632574c230c4720960a1a5ce76b0622b205b262861f488d968aed"
+    },
+    {
+      "path": "data/finqa_vi/dev.json",
+      "bytes": 4836041,
+      "sha256": "241218739362b19811b2576cab167432b0bb14e3ecbca6cdbda5ee1acf388299"
+    }
+  ],
+  "n_train_questions": 200,
+  "n_train_other": 200,
+  "n_terms": 200,
+  "n_valid_questions": 200,
+  "n_train_pairs_per_epoch": 800,
+  "format": "câu tiếng Việt -> câu tiếng Anh",
+  "example": {
+    "vi": "chi phí lãi suất năm 2009 là bao nhiêu ?",
+    "en": "what is the the interest expense in 2009?"
+  }
+}

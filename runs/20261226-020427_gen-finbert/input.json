@@ -1,0 +1,39 @@
+{
+  "base_model": {
+    "name": "ProsusAI/finbert",
+    "hf_commit": "0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031"
+  },
+  "data_files": [
+    {
+      "path": "data/finqa/train.json",
+      "bytes": 78216616,
+      "sha256": "49f237eb9779b569473b26b08048867d04635a7cc39ad6a7a5664c55bb428db6"
+    },
+    {
+      "path": "data/finqa/dev.json",
+      "bytes": 10954658,
+      "sha256": "a847fb7e0d61a3125a1e2909852df6b89f1ee64d2c5ff1bf689e332214deee51"
+    },
+    {
+      "path": "results/rankings/20261225-234822_finqa-finbert_train.json",
+      "bytes": 6293007,
+      "sha256": "1cdf17c9b502474511fd7cc9327b5f7d0cb26ce38ec23b1656b997eaf280a807"
+    },
+    {
+      "path": "results/rankings/20261225-234822_finqa-finbert_valid.json",
+      "bytes": 881688,
+      "sha256": "dcc61006df6e307c21177cf49df6abec1104783a19d1a3ec5f10fe6c1b273d78"
+    }
+  ],
+  "retriever": "20261225-234822_finqa-finbert",
+  "n_train_examples": 7189,
+  "n_train_usable": 7188,
+  "n_valid_questions": 883,
+  "n_valid_lookup": 284,
+  "format": "[CLS] câu hỏi [SEP] các dòng chứng cứ [SEP] -> chương trình",
+  "example": {
+    "question": "what is the the interest expense in 2009?",
+    "facts": "the fair value of forward exchange contracts asset ( liability ) of october 31 2009 is $ 6427 ; the fair value of forward exchange contracts asset ( liability ) of november 1 2008 is $ -23158 ( 23158 ) ; the fair value of forward exchange contracts after a 10% ( 10 % ) unfavorable movement in foreign currency exchange rates asset ( liability ) of october 31 2009 is $ 20132 ; the fair value of forward exchange contracts after a 10% ( 10 % ) unfavorable movement in foreign currency exchange rates ",
+    "program": "divide(100, 100), divide(3.8, #0)"
+  }
+}

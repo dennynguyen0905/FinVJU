@@ -1,0 +1,28 @@
+{
+  "base_model": {
+    "name": "cross-encoder/ms-marco-MiniLM-L-12-v2",
+    "hf_commit": "7b0235231ca2674cb8ca8f022859a6eba2b1c968"
+  },
+  "data_files": [
+    {
+      "path": "data/finqa/train.json",
+      "bytes": 78216616,
+      "sha256": "49f237eb9779b569473b26b08048867d04635a7cc39ad6a7a5664c55bb428db6"
+    },
+    {
+      "path": "data/finqa/dev.json",
+      "bytes": 10954658,
+      "sha256": "a847fb7e0d61a3125a1e2909852df6b89f1ee64d2c5ff1bf689e332214deee51"
+    }
+  ],
+  "n_train_questions": 6251,
+  "n_valid_questions": 883,
+  "n_train_pairs_per_epoch": 53441,
+  "n_positive_pairs": 10692,
+  "format": "[CLS] câu hỏi [SEP] đoạn trả lời [SEP] -> nhãn 1 (đúng) / 0 (sai)",
+  "example": {
+    "question": "what was the change in commercial commitments net of participations , assignments and syndications , primarily to financial services companies in 2007 compared to 2006 in billions?",
+    "passage": "at december 31 , 2007 , we pledged $ 1.6 billion of loans to the federal reserve bank ( 201cfrb 201d ) and $ 33.5 billion of loans to the federal home loan bank ( 201cfhlb 201d ) as collateral for the contingent ability to borrow , if necessary .",
+    "label": 0
+  }
+}
