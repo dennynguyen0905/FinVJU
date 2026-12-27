@@ -67,6 +67,10 @@ PDF ─► tách câu và dòng bảng (kèm số trang) ─► BM25 lọc nhanh
 - [x] 2.5 Demo: hiện đáp số, công thức và các dòng đã dùng. FinBERT (`20261226-020427_gen-finbert`) lên trang công khai lúc 04:00, RoBERTa-large lúc 06:05 ngày 2026-12-26 (đứng đầu, được chọn sẵn), đã thử bằng trình duyệt ở 1440 và 390 px
 
 - [x] 2.6 Đáp số trên 30 câu `valid` của báo cáo thật (`report_qa.py --generator ...`): FinBERT đọc 3 dòng đúng 19/30 (tra số 11/16, tính 8/14), đọc 5 dòng đúng 14/30; RoBERTa-large đọc 3 dòng đúng 20/30 (tra số 11/16, tính 9/14), đọc 5 dòng đúng 19/30. Trên bộ nhỏ này hai model coi như ngang nhau. Demo mặc định đọc 3 dòng, đúng số dòng lúc train. Hay sai: lấy nhầm cột hoặc nhầm công ty con (Berkshire), câu tra số lại đi tính
+- [x] 2.7 Cải thiện tách bảng PDF, truy hồi tỷ số tài chính và hậu kiểm đáp số:
+  - `src/pdf_report.py`: gắn cờ `stmt` nhận diện BCTC hợp nhất, sửa `_header()` cho tiêu đề nhóm cột ngang nhiều tầng (như `Three Months Ended` vs `Twelve Months Ended`), kế thừa tên cột khi bảng tách khối, nhận diện tiêu đề mục GAAP không có dấu `:` và chặn gán nhầm dòng `Total ...` làm mục cha.
+  - `src/report_qa.py`: bật `in_words_of()` cho câu hỏi tiếng Anh (thêm đồng nghĩa kế toán), thêm `decompose_question()` phân rã tỷ số tài chính ẩn (`current ratio`, `gross/operating/net margin`, `effective tax rate`, `debt-to-equity/assets`, `ROA`, `ROE`, `free cash flow`), ưu tiên nhẹ BCTC hợp nhất khi RRF & khử trùng lặp `same_figures`, bổ sung hậu kiểm `compute(beam=6)` (từ chối khi thiếu năm `missing_years`, lọc phép tính vô lý trên câu tra cứu/tự chia/tự nhân, ưu tiên cùng 1 dòng bảng khi tính biến động 1 chỉ tiêu, chuẩn hóa dấu ngoặc âm cho `free cash flow`).
+  - `src/demo.py` & `src/demo.html`: nâng mặc định `#r-facts` từ 3 lên 5 (khớp sơ đồ 6), hiển thị đơn vị tiền tệ cho báo cáo tiếng Anh (`_unit`), độ tin cậy (`confidence`) và thông báo từ chối khi thiếu năm (`abstained`). Kiểm thử tự động tại `tests/test_report_qa.py`.
 
 ### Giai đoạn 3: tiếng Việt (đang làm, ghi lúc 12:30 ngày 2026-12-26)
 
