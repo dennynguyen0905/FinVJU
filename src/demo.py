@@ -37,7 +37,7 @@ from ocr import Ocr
 from pdf_report import ReportError, ScannedReport
 from pdf_vi import VIETNAMESE
 from program import to_formula
-from report_qa import Report, cached_ocr, compute, find_lines, in_words_of, load_generator, load_retriever, load_translator
+from report_qa import Report, cached_ocr, compute, find_lines, in_words_of, load_generator, load_retriever, load_translator, missing_years
 from rerank import score_pairs
 from retrieve import BM25Retriever
 from tracking import RUNS, TASKS, read_json
@@ -408,7 +408,7 @@ class Engine:
 
     def _read(self, question, key, report, finder, calc, params):
         """Tìm dòng và tính đáp số trên một tài liệu."""
-        res, t_calc = None, None
+        res, t_calc, abstained = None, None, None
         with self.lock:
             net = self._cached(finder, lambda: load_retriever(finder["path"], self.device)) if finder["path"] else None
             gen = self._cached(calc, lambda: load_generator(calc["path"], self.device)[0]) if calc else None
@@ -417,20 +417,25 @@ class Engine:
             if self.translator and report.lang != "vi" and report.other_language(question):
                 english = asked = self._cached(self.translator, lambda: load_translator(self.translator["path"], self.device))(question)
                 english = asked = in_words_of(report, asked)
+            elif report.lang != "vi" and not report.other_language(question):
+                asked = in_words_of(report, question)
             found = find_lines(report, asked, net, self.device, params["candidates"])
             t_find = time.perf_counter() - t0
             if gen and found:
                 t0 = time.perf_counter()
-                res = compute(asked, [x for x, _, _ in found[: params["facts"]]], gen, self.device)
+                facts = [x for x, _, _ in found[: params["facts"]]]
+                res = compute(asked, facts, gen, self.device)
+                if res is None and (miss := missing_years(question, facts)):
+                    abstained = f"Không tìm thấy dữ liệu cho năm {', '.join(sorted(miss))} trong các dòng trích dẫn."
                 t_calc = time.perf_counter() - t0
         used = set(res["used"]) if res else set()
         shown = found[: max(params["top_k"], params["facts"] if res else 0)]
         shown = [r for i, r in enumerate(shown) if i < params["top_k"] or r[0]["id"] in used]
         n = len(report.lines) if net and report.other_language(asked) else len(report.candidates(asked, params["candidates"]))
-        return {**self.report_info(key, report), "n_candidates": n, "english": english,
+        return {**self.report_info(key, report), "n_candidates": n, "english": english, "abstained": abstained,
                 "ms": {"find": round(t_find * 1000), "calc": None if t_calc is None else round(t_calc * 1000)},
                 "result": res and {"answer": res["answer"], "formula": to_formula(res["program"]), "confidence": res["confidence"],
-                                   "percent": self._is_percent(question, res), "unit": self._unit(report, res)},
+                                   "percent": self._is_percent(question, res), "unit": self._unit(report, res, question)},
                 "results": [{"page": x["page"], "box": x["box"], "raw": x["raw"], "header": x.get("raw_header"), "unit": x.get("unit"),
                              "table": bool(x["row"]), "score": s, "bm25_rank": b, "used": x["id"] in used} for x, s, b in shown]}
 
@@ -442,13 +447,19 @@ class Engine:
         return bool(asks) and not isinstance(res["answer"], str) and ops[-1] == "divide" and abs(res["answer"]) < 20
 
     @staticmethod
-    def _unit(report, res):
-        """Đơn vị tiền của đáp số trên báo cáo tiếng Việt; None nếu đáp số là một tỷ lệ hoặc các dòng khác đơn vị nhau."""
+    def _unit(report, res, question=""):
+        """Đơn vị tiền của đáp số (cả tiếng Việt và tiếng Anh); None nếu đáp số là tỷ lệ, chỉ tiêu trên mỗi cổ phiếu hoặc các dòng khác đơn vị nhau."""
         op, _, b = res["program"][-1]
-        units = {report.lines[i].get("unit") for i in res["used"]}
-        if report.lang != "vi" or isinstance(res["answer"], str) or len(units) != 1 or op in ("multiply", "exp") or (op == "divide" and not b.startswith("const_")):
+        units = {report.lines[i].get("unit") for i in res["used"] if report.lines[i].get("unit")}
+        if isinstance(res["answer"], str) or len(units) != 1 or op in ("multiply", "exp") or (op == "divide" and not b.startswith("const_")):
             return None
-        return units.pop() or None
+        u = units.pop()
+        if report.lang == "vi":
+            return u or None
+        if re.search(r"\bper\s+(?:[a-z]+\s+){0,3}share\b|\beps\b|\bemployees?\b|\bheadcount\b|\bshares\b", question, re.I):
+            return None
+        m = re.search(r"(?:dollars?\s+|\$\s*)?in\s+(?:millions|thousands|billions)", u, re.I)
+        return m[0].lower() if m else None
 
     # ---------- dùng chung ----------
 

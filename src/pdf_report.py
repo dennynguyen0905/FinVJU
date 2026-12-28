@@ -24,6 +24,20 @@ CELL = re.compile(rf"^[$€£]?\s*[-–—(]?\s*[$€£]?\s*(?:{NUM})\s*\)?\s*%?
 YEAR = re.compile(r"\b(?:19|20)\d\d\b")
 UNIT = re.compile(r"\(?[^().]*\b(?:in|and)\s+(?:millions|thousands|billions)\b[^()]*\)?", re.I)
 MONTH = r"january|february|march|april|may|june|july|august|september|october|november|december"
+CONSOLIDATED_STMT = re.compile(
+    r"\b(?:condensed\s+)?consolidated\s+statements?\s+of\s+(?:operations|income|earnings|cash\s+flows?|financial\s+position)\b"
+    r"|\b(?:condensed\s+)?consolidated\s+balance\s+sheets?\b", re.I)
+NON_PRIMARY_STMT = re.compile(
+    r"percentage of revenue|reclassifications?|before adoption|schedule ii\b|supplemental|report of independent|item 15\.|financial statement schedules", re.I)
+SECTION_HEAD = re.compile(
+    r"^(?:revenues?|net\s+(?:revenues?|sales)|cost\s+of\s+(?:revenues?|sales|goods\s+sold)"
+    r"|costs?\s+and\s+expenses|operating\s+expenses|(?:non-?current|current)\s+(?:assets|liabilities)"
+    r"|assets|liabilities(?:\s+and\s+(?:stock|share)holders['\u2019]?\s+equity)?"
+    r"|(?:stock|share)holders['\u2019]?\s+equity|equity"
+    r"|cash\s+flows?\s+from\s+(?:operating|investing|financing)\s+activities"
+    r"|(?:operating|investing|financing)\s+activities)(?:\s*\(\d+\))?:?$", re.I)
+DEPENDENT_SUBROW = re.compile(r"percent|%|change|margin|as adjusted|before adoption|basic|diluted", re.I)
+GROUP_HEAD = re.compile(rf"{MONTH}|ended|three months|six months|nine months|twelve months|years?|quarters?|as of", re.I)
 
 
 class ReportError(Exception):
@@ -146,8 +160,9 @@ def _is_row(line):
 
 
 def _is_section(label):
-    """Tiêu đề mục trong bảng, ví dụ "Net sales:"; không tính câu dẫn vào bảng."""
-    return label.endswith(":") and len(label) < 90 and not UNIT.search(label)
+    """Tiêu đề mục trong bảng, ví dụ "Net sales:" hoặc "Cost of revenues"; không tính câu dẫn vào bảng."""
+    s = label.strip()
+    return len(s) < 90 and not UNIT.search(s) and (s.endswith(":") or bool(SECTION_HEAD.fullmatch(s)))
 
 
 def _columns(rows):
@@ -174,14 +189,26 @@ def _header(above, cols):
             break
         cells = [c for c in ln["cells"] if c[2] > left]
         prose = len(ln["cells"]) == 1 and len(ln["cells"][0][4]) > 60
-        if not cells or prose or UNIT.search(" ".join(c[4] for c in ln["cells"])) or (len(cells) == 1 and cells[0][0] < left - 40 and not YEAR.search(cells[0][4])):
+        has_year = any(YEAR.search(c[4]) for c in cells)
+        if not cells or prose or (UNIT.search(" ".join(c[4] for c in ln["cells"])) and not has_year) or (len(cells) == 1 and cells[0][0] < left - 40 and not YEAR.search(cells[0][4])):
             if used:
                 break
             continue
         if len(cells) == 1 and len(cols) > 1:                      # tiêu đề chung cho mọi cột, ví dụ "Years ended December 31,"
-            if re.search(MONTH, cells[0][4], re.I) and not any(re.search(MONTH, " ".join(n), re.I) for n in names):
+            has_month = bool(re.search(MONTH, cells[0][4], re.I))
+            if GROUP_HEAD.search(cells[0][4]) and not (has_month and any(re.search(MONTH, " ".join(n), re.I) for n in names)):
                 for n in names:
                     n.insert(0, cells[0][4])
+        elif 1 < len(cells) < len(cols) and all(not YEAR.fullmatch(c[4]) and not CELL.match(c[4]) for c in cells):
+            # tiêu đề nhóm nhiều cột đứng cạnh nhau, ví dụ "Three Months Ended" và "Twelve Months Ended"
+            def _dist(c, x):
+                edge = 0.0 if c[0] <= x <= c[2] else min(abs(x - c[0]), abs(x - c[2]))
+                return (edge, abs((c[0] + c[2]) / 2 - x))
+            for idx, col in enumerate(cols):
+                cmid = (col[0] + col[1]) / 2
+                best = min(cells, key=lambda c: _dist(c, cmid))
+                if cmid >= cells[0][0] - 45 and _dist(best, cmid)[1] < 130:
+                    names[idx].insert(0, best[4])
         else:
             for c in cells:
                 mid = (c[0] + c[2]) / 2
@@ -206,6 +233,8 @@ def _parse_page(lines, page_no):
     """Tách một trang thành dòng bảng và câu chữ."""
     out, para, prev = [], [], None
     flags = [_is_row(ln) for ln in lines]
+    top_text = " ".join(c[4] for ln in lines[:8] for c in ln["cells"])
+    is_stmt = bool(CONSOLIDATED_STMT.search(top_text)) and not bool(NON_PRIMARY_STMT.search(top_text))
 
     def flush():
         if para:
@@ -213,7 +242,7 @@ def _parse_page(lines, page_no):
             for s in _sentences(raw):
                 if len(re.findall(r"[A-Za-z]{2,}", s)) >= 3:
                     out.append({"page": page_no, "raw": s, "text": normalize(s), "box": _box([c for ln in para for c in ln["cells"]]),
-                                "row": None, "header": None})
+                                "row": None, "header": None, "stmt": False})
             para.clear()
 
     i = 0
@@ -236,10 +265,18 @@ def _parse_page(lines, page_no):
         cols = _columns(rows)
         above = [lines[k] for k in range(i - 1, max(-1, i - 9), -1)]
         header = _header(above, cols)
-        if not any(header) and prev and len(prev["cols"]) == len(cols) and all(abs(a[1] - b[1]) < 14 for a, b in zip(prev["cols"], cols)):
-            header, inherit = prev["header"], prev["unit"]             # bảng bị ngắt giữa trang: dùng lại tên cột phía trên
-        else:
-            inherit = ""
+        inherit = ""
+        if prev and not all(YEAR.search(h) for h in header) and any(YEAR.search(h) for h in prev["header"]):
+            # bảng bị ngắt giữa trang: kế thừa tên cột theo mép phải của các cột thẳng hàng
+            inherited = False
+            for idx, col in enumerate(cols):
+                if not YEAR.search(header[idx]):
+                    match = min(range(len(prev["cols"])), key=lambda p: abs(prev["cols"][p][1] - col[1]))
+                    if abs(prev["cols"][match][1] - col[1]) < 18 and YEAR.search(prev["header"][match]):
+                        header[idx] = prev["header"][match]
+                        inherited = True
+            if inherited:
+                inherit = prev["unit"]
         unit = next((m[0] for ln in above for m in [UNIT.search(" ".join(c[4] for c in ln["cells"]))] if m), "") or inherit
         prev = {"cols": cols, "header": header, "unit": unit}
         for ln in list(para):                                       # tiêu đề cột đã dùng thì không còn là câu chữ
@@ -249,7 +286,7 @@ def _parse_page(lines, page_no):
         section, fresh = "", False                                  # fresh: dòng số đầu tiên ngay sau tên mục
         for ln in reversed(above[:3]):                              # mục nằm ngay trên dòng số đầu tiên, ví dụ "Net sales:"
             if len(ln["cells"]) == 1 and _is_section(ln["cells"][0][4]):
-                section, fresh = ln["cells"][0][4][:-1], True
+                section, fresh = ln["cells"][0][4].rstrip(":").strip(), True
         pending, before = "", ""
         labels = Counter(r["cells"][0][4] for r in rows)
         for k in block:
@@ -257,7 +294,7 @@ def _parse_page(lines, page_no):
             if not flags[k]:
                 label = " ".join(c[4] for c in ln["cells"])
                 if len(ln["cells"]) == 1 and _is_section(label):
-                    section, fresh, pending = label[:-1], True, ""
+                    section, fresh, pending = label.rstrip(":").strip(), True, ""
                 elif len(ln["cells"]) == 1 and len(label) < 160:
                     pending = (pending + " " + label).strip()       # tên dòng dài bị ngắt xuống dòng
                 elif sum(bool(YEAR.search(c[4])) for c in ln["cells"]) >= 1:
@@ -275,7 +312,7 @@ def _parse_page(lines, page_no):
             # "Net sales" ngay dưới mục "Americas:" thuộc về mục đó; "Total..." thì không
             inside = section and (not total or fresh or labels[name] > 1) and not re.match("total", name, re.I)
             owner = section if inside else ""
-            if labels[name] > 1 and not fresh and labels[before] == 1:   # "Percentage of net sales" lặp lại dưới từng khoản
+            if labels[name] > 1 and not fresh and labels[before] == 1 and DEPENDENT_SUBROW.search(name) and not re.match(r"total\b", before, re.I):
                 owner = before
             full = f"{owner} : {name}" if owner else name
             before = name
@@ -287,7 +324,8 @@ def _parse_page(lines, page_no):
             head = [f"( {short[0].lower()} )" if short else ""] + [normalize(header[n]) or f"column {n + 1}" for n in keep]
             row = [normalize(full)] + [normalize_cell(cells[n]) for n in keep]
             out.append({"page": page_no, "raw": "  |  ".join([full] + [cells[n] for n in keep]), "text": row_to_text(head, row),
-                        "box": _box(ln["cells"]), "row": row, "header": head, "raw_header": [header[n] for n in keep], "unit": unit.strip("() ")})
+                        "box": _box(ln["cells"]), "row": row, "header": head, "raw_header": [header[n] for n in keep], "unit": unit.strip("() "),
+                        "stmt": is_stmt})
         i = last + 1
     flush()
     return out

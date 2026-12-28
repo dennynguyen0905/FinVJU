@@ -244,7 +244,7 @@ textarea { width: 100%; min-height: 76px; resize: vertical; border: 1.5px solid 
       <div class="param"><label for="r-candidates">Số dòng BM25 lọc ra</label><output id="r-candidates-out"></output>
         <input type="range" id="r-candidates" min="50" max="500" step="50" value="200"></div>
       <div class="param"><label for="r-facts">Số dòng đưa vào tính</label><output id="r-facts-out"></output>
-        <input type="range" id="r-facts" min="1" max="10" value="3"></div>
+        <input type="range" id="r-facts" min="1" max="10" value="5"></div>
       <div class="param"><label for="r-top_k">Số dòng hiển thị</label><output id="r-top_k-out"></output>
         <input type="range" id="r-top_k" min="1" max="10" value="5"></div></section>
     <section class="frame only-fiqa"><h2>Thông số khi hỏi</h2>
@@ -548,7 +548,10 @@ function fiqaView(e) {
 
 /** Số trong báo cáo viết theo kiểu Mỹ (383,285.5) để đối chiếu được với bản gốc. */
 const us = x => x.toLocaleString("en-US", {maximumFractionDigits: Math.abs(x) >= 100 ? 2 : 5});
-const figure = r => r.answer === "yes" ? "Có" : r.answer === "no" ? "Không" : r.percent ? `${(r.answer * 100).toLocaleString("en-US", {maximumFractionDigits: 2})}%` : us(r.answer);
+const figure = r => {
+  const val = r.answer === "yes" ? "Có" : r.answer === "no" ? "Không" : r.percent ? `${(r.answer * 100).toLocaleString("en-US", {maximumFractionDigits: 2})}%` : us(r.answer);
+  return !r.percent && r.unit && typeof r.answer === "number" ? `${val} (${r.unit})` : val;
+};
 const formula = s => s.replace(/(?<![\w.])\d{4,}(?:\.\d+)?(?![\w%])/g, n => +n >= 1900 && +n <= 2100 && n.length === 4 ? n : (+n).toLocaleString("en-US", {maximumFractionDigits: 5}));
 
 async function copy(text, button) { copyText ??= (await viewerModule()).copyText; return copyText(text, button); }
@@ -568,11 +571,16 @@ function cite(d, r) {
 
 function answerBox(d, calculator) {
   const r = d.result, direct = r && !/[+−×÷^>]| của dòng /.test(r.formula);
-  if (!r) return calculator && d.results.length ? el("p", {}, "Model không tính được đáp số từ các dòng này. Hãy xem các dòng tìm được bên dưới.") : "";
+  if (!r) {
+    if (d.abstained) return el("p", {className: "error", style: "margin:10px 0"}, d.abstained);
+    return calculator && d.results.length ? el("p", {}, "Model không tính được đáp số từ các dòng này. Hãy xem các dòng tìm được bên dưới.") : "";
+  }
+  const conf = r.confidence != null ? `Độ tin cậy ${nf(r.confidence * 100, 1)}%${r.confidence < 0.5 ? " (thấp — cần kiểm tra kỹ)" : ""}` : null;
   return el("section", {className: "answer"}, el("h2", {}, "Đáp số"), el("div", {className: "body"},
     el("div", {className: "figure"}, figure(r)),
     el("p", {className: "formula"}, direct ? "Lấy thẳng từ dòng được đánh dấu bên dưới" : `= ${formula(r.formula)}`),
-    el("div", {className: "meta"}, el("span", {}, "Model có thể chọn nhầm số. Hãy đối chiếu với dòng được đánh dấu và đơn vị của bảng."),
+    el("div", {className: "meta"}, conf && el("span", {className: r.confidence < 0.5 ? "error" : ""}, conf),
+      el("span", {}, "Model có thể chọn nhầm số. Hãy đối chiếu với dòng được đánh dấu và đơn vị của bảng."),
       copyButton(() => `${figure(r)}${direct ? "" : ` = ${formula(r.formula)}`} [${d.name}]`))));
 }
 
