@@ -275,7 +275,7 @@ def hoi_bao_cao():
     d.text(365, 281, "thứ hạng BM25", 14, weight=600)
     d.arrow([(262, 445), (327, 445)])
     d.box(330, 410, 240, 70, "Gộp hai thứ hạng", "bỏ dòng lặp ở trang khác")
-    d.text(450, 510, "giữ 5 dòng đầu", 14, weight=600)
+    d.text(450, 510, "3 dòng đầu đưa vào tính", 14, weight=600)
     d.panel(660, 215, 540, 330, "Giai đoạn 2: tính đáp số")
     d.arrow([(570, 445), (694, 445)])
     d.circle(780, 445, 82, ["Model sinh", "phép tính"], ["chọn số, chọn phép"])

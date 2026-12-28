@@ -37,7 +37,8 @@ from ocr import Ocr
 from pdf_report import ReportError, ScannedReport
 from pdf_vi import VIETNAMESE
 from program import to_formula
-from report_qa import Report, cached_ocr, compute, find_lines, in_words_of, load_generator, load_retriever, load_translator, missing_years
+from report_qa import (Report, cached_ocr, compute, english_only, find_lines, in_words_of, load_generator, load_retriever, load_translator,
+                       missing_years)
 from rerank import score_pairs
 from retrieve import BM25Retriever
 from tracking import RUNS, TASKS, read_json
@@ -425,7 +426,7 @@ class Engine:
                 t0 = time.perf_counter()
                 facts = [x for x, _, _ in found[: params["facts"]]]
                 res = compute(asked, facts, gen, self.device)
-                if res is None and (miss := missing_years(question, facts)):
+                if res is None and english_only(asked, facts) and (miss := missing_years(asked, facts)):
                     abstained = f"Không tìm thấy dữ liệu cho năm {', '.join(sorted(miss))} trong các dòng trích dẫn."
                 t_calc = time.perf_counter() - t0
         used = set(res["used"]) if res else set()

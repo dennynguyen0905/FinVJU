@@ -108,7 +108,7 @@ DETAIL_QUERY = re.compile(
     r"|china|americas|europe|japan|reality labs|family of apps|bnsf|bhe|geico)\b", re.I)
 EXPLICIT_YEAR = re.compile(r"\b(?:199\d|20\d\d)\b")
 CALC_HINT = re.compile(
-    r"\b(?:change|increase|decrease|growth|grow|decline|drop|difference|differ|ratio|margin|rate|percent|portion|proportion"
+    r"\b(?:change|increase|decrease|growth|grow|decline|drop|difference|differ|ratio|margin|rate|percent(?:age)?|portion|proportion"
     r"|share of|average|mean|sum|combined|between|compared|versus|vs\.?|minus|less|plus|free cash flow|more than|higher|lower"
     r"|greater|exceed|how much more|how much less)\b|%|from\s+(?:19|20)\d\d\s+to\s+(?:19|20)\d\d|\b(?:19|20)\d\d\s+and\s+(?:19|20)\d\d", re.I)
 SINGLE_METRIC_CALC = re.compile(r"\b(?:percentage change|growth|change in|increase in|decrease in|average of)\b", re.I)
@@ -296,7 +296,13 @@ def _fix_outflow_sign(question, prog, lines):
     return fixed
 
 
-def _is_sane_beam(question, prog, answer):
+def english_only(question, lines):
+    """Câu hỏi và các dòng đều là tiếng Anh. Các luật hậu kiểm dựa trên từ khoá và năm ghi rõ chỉ đúng khi đó:
+    báo cáo Việt ghi "Số đầu năm" thay cho năm, câu hỏi Việt không có từ khoá tiếng Anh."""
+    return not VIETNAMESE.search(question) and not any(VIETNAMESE.search(x.get("raw") or x["text"]) for x in lines)
+
+
+def _is_sane_beam(question, prog, answer, english=True):
     """Kiểm tra tính hợp lý cơ bản của chương trình sinh ra trước khi chấp nhận."""
     if answer is None:
         return False
@@ -305,7 +311,7 @@ def _is_sane_beam(question, prog, answer):
             return False                                        # tự bình phương số tiền (vd 61,870 × 61,870)
         if op == "divide" and a == b:
             return False                                        # tự chia chính mình ra 100% (vd 17,450 ÷ 17,450)
-    if _is_pure_lookup(question) and any(op in MATH_OPS or op in TABLE_OPS for op, _, _ in prog):
+    if english and _is_pure_lookup(question) and any(op in MATH_OPS or op in TABLE_OPS for op, _, _ in prog):
         return False                                            # câu tra cứu 1 số nhưng model lại tự chia/nhân thêm
     return True
 
@@ -341,7 +347,8 @@ def _lookup_from_top_row(question, ranked_lines):
 def compute(question, lines, generator, device, beam=6):
     """Sinh phép tính từ các dòng đã tìm, có hậu kiểm khớp năm, tính nhất quán dòng và dấu dòng tiền. Trả về None nếu không tính được."""
     ranked_lines = list(lines)
-    if missing_years(question, ranked_lines):
+    english = english_only(question, ranked_lines)
+    if english and missing_years(question, ranked_lines):
         return None                                             # từ chối tính khi năm được hỏi không có trong chứng cứ
     model, collate = generator
     lines = sorted(ranked_lines, key=lambda x: x["id"])
@@ -350,9 +357,9 @@ def compute(question, lines, generator, device, beam=6):
     b = to_device(collate([ex]), device)
     valid = []
     for logp, raw_prog in model.generate(b["enc"], b["span"], b["kind"], b["opts"], beam)[0]:
-        prog = _fix_outflow_sign(question, raw_prog, lines)
+        prog = _fix_outflow_sign(question, raw_prog, lines) if english else raw_prog
         answer, steps = execute(prog, table)
-        if not _is_sane_beam(question, prog, answer):
+        if not _is_sane_beam(question, prog, answer, english):
             continue
         args = [a for op, x, y in prog for a in (x, y) if not a.startswith(("#", "const_")) and a != "none"]
         used_lines = [x for x in lines if any(a in x["text"].split() or (x["row"] and a == x["row"][0]) for a in args)]
@@ -361,13 +368,13 @@ def compute(question, lines, generator, device, beam=6):
     if valid:
         # Với phép tính tăng trưởng / chênh lệch / trung bình 1 chỉ tiêu, ưu tiên chương trình lấy số trong cùng 1 dòng bảng
         is_ratio = any(pat.search(question) for pat, _ in RATIO_PARTS)
-        if SINGLE_METRIC_CALC.search(question) and not is_ratio:
+        if english and SINGLE_METRIC_CALC.search(question) and not is_ratio:
             same_row = [v for v in valid if v[5] == 1]
             if same_row:
                 valid = same_row
         logp, prog, answer, steps, used, _ = valid[0]
         return {"answer": answer, "program": prog, "steps": steps, "used": used, "confidence": round(float(torch.tensor(logp).exp()), 4)}
-    if _is_pure_lookup(question):
+    if english and _is_pure_lookup(question):
         return _lookup_from_top_row(question, ranked_lines)
     return None
 
