@@ -40,6 +40,20 @@ function mergeRects(rects) {
   return out;
 }
 
+/** Đổi các mẩu chữ OCR thành dạng PDF.js hiểu, để lớp chữ, tìm kiếm và chép dùng chung một cách. */
+function scanContent(parts, height) {
+  const rows = [];                                                 // gom các mẩu cùng hàng rồi xếp trái sang phải
+  for (const s of [...parts].sort((a, b) => a[1] + a[3] - b[1] - b[3])) {
+    const mid = (s[1] + s[3]) / 2, row = rows.at(-1);
+    row && Math.abs(mid - row.mid) < 0.4 * (s[3] - s[1]) ? row.items.push(s) : rows.push({mid, items: [s]});
+  }
+  const items = rows.flatMap(r => r.items.sort((a, b) => a[0] - b[0]).map(([x0, y0, x1, y1, str], i, all) => {
+    const h = (y1 - y0) * 0.78;
+    return {str: str + (i < all.length - 1 ? " " : ""), dir: "ltr", width: x1 - x0, height: h, transform: [h, 0, 0, h, x0, height - y1 + (y1 - y0) * 0.25], fontName: "ocr", hasEOL: i === all.length - 1};
+  }));
+  return {items, styles: {ocr: {ascent: 0.9, descent: -0.2, vertical: false, fontFamily: "sans-serif"}}, lang: "vi"};
+}
+
 /** Chữ người dùng gõ -> biểu thức tìm: khoảng trắng co giãn, số "383285" khớp cả "383,285". */
 function searchPattern(query) {
   const q = query.trim();
@@ -146,7 +160,7 @@ export class Viewer {
     this.run = (this.run ?? 0) + 1;
     this.near.takeRecords(); this.pages.forEach(p => { this.near.unobserve(p.box); p.task?.cancel(); });
     this.pdf?.loadingTask.destroy();
-    Object.assign(this, {pdf: null, pages: [], cite: null, hits: [], hit: -1, marks: [], searched: null});
+    Object.assign(this, {scanText: null, pdf: null, pages: [], cite: null, hits: [], hit: -1, marks: [], searched: null});
     this.scroller.replaceChildren(); this.found.textContent = ""; this.marksList.hidden = true; this.bar.hidden = true;
   }
 
@@ -217,12 +231,16 @@ export class Viewer {
 
   /** Chữ của một trang: content (PDF.js), joined + starts (để tìm), plain (để chép). */
   text(p) {
-    return p.text ??= p.page.getTextContent().then(content => {
+    return p.text ??= Promise.all([p.page.getTextContent(), this.scanned()]).then(([own, scanned]) => {
+      const content = scanned[p.n] ? scanContent(scanned[p.n], p.size.height) : own;
       let joined = "", plain = ""; const starts = [];
       for (const it of content.items) { starts.push(joined.length); joined += it.str + (it.hasEOL ? " " : ""); plain += it.str + (it.hasEOL ? "\n" : ""); }
       return {content, joined, starts, plain: plain.trim()};
     });
   }
+
+  /** Chữ máy chủ đọc được trên các trang ảnh quét: {số trang: [[x0, y0, x1, y1, chữ]]}. */
+  scanned() { return this.scanText ??= this.doc?.n_scanned ? this.hooks.loadText(this.doc.key).catch(() => ({})) : Promise.resolve({}); }
 
   // ---------- tô vàng ----------
 
